@@ -1,0 +1,67 @@
+.cropper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Marco de arco con el fondo oscuro del diseño (para juzgar la transparencia). */
+.cropper__frame {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  clip-path: url(#arco);
+  -webkit-clip-path: url(#arco);
+  background:
+    radial-gradient(72% 55% at 50% 30%, rgba(150, 110, 55, 0.34), transparent 68%),
+    linear-gradient(165deg, var(--cacao), var(--negro));
+  cursor: grab;
+  touch-action: none; /* el gesto lo gestiona el cropper (pan/pinch) */
+  user-select: none;
+}
+.cropper__frame:active {
+  cursor: grabbing;
+}
+
+.cropper__img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cropper__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.cropper__slider {
+  flex: 1;
+  accent-color: var(--oro);
+  cursor: pointer;
+}
+
+.cropper__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--cin);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+  background: none;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  padding: 7px 11px;
+  white-space: nowrap;
+}
+.cropper__reset:hover {
+  border-color: var(--oro);
+  color: var(--oro-claro);
+}
