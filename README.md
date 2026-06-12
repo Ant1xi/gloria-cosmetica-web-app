@@ -2,8 +2,8 @@
 
 Catálogo online (sin pagos; la venta es por WhatsApp/boca a boca) con diseño
 "mármol & oro". Monorepo con **backend** (Spring Boot 4 + MariaDB) y **frontend**
-(React 19 + Vite). Esta fase es un _vertical slice_ de solo lectura: BD → API →
-página de catálogo.
+(React 19 + Vite). Incluye catálogo público, **autenticación de la admin (JWT)** y
+un **panel/almacén digital** (CRUD de productos + subida de imágenes).
 
 > Arquitectura y "dónde tocar para añadir X": ver [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -35,13 +35,25 @@ desarrollo). Las credenciales se pueden sobreescribir por variables de entorno
 
 ## 2. Backend (API en http://localhost:8080)
 
+Antes de arrancar, aporta los **secretos de desarrollo** (admin + JWT). Copia el
+ejemplo y rellénalo (el fichero real está gitignoreado):
+
+```bash
+cp backend/application-local.example.yml backend/application-local.yml
+# edita JWT_SECRET (>=32), ADMIN_EMAIL, ADMIN_PASSWORD...  (o usa variables de entorno)
+```
+
+Si falta `JWT_SECRET`, la app no arranca y te dice exactamente qué falta y dónde
+ponerlo (sin stacktrace mudo).
+
 ```bash
 cd backend
 ./mvnw spring-boot:run        # Windows: .\mvnw.cmd spring-boot:run
 ```
 
-Flyway crea el esquema y carga datos de demo ficticios al arrancar; JPA valida
-que entidades y esquema concuerdan.
+Flyway crea/actualiza el esquema y carga datos de demo ficticios al arrancar;
+JPA valida que entidades y esquema concuerdan; al primer arranque se siembra la
+única admin (Gloria) desde `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
 
 ## 3. Frontend (http://localhost:5173)
 
@@ -56,26 +68,61 @@ CORS en desarrollo. Abre http://localhost:5173.
 
 ## API
 
+**Pública** (sin precio: el precio es interno):
+
 | Método | Ruta                  | Descripción                                                            |
 | ------ | --------------------- | --------------------------------------------------------------------- |
-| GET    | `/api/categorias`     | Categorías activas, ordenadas.                                        |
-| GET    | `/api/productos`      | Listado paginado. Params: `categoria` (slug), `precioMin`, `precioMax`, `orden` (`precio_asc`\|`precio_desc`\|`mas_vendidos`\|`novedades`), `q`, `page`, `size`. |
+| GET    | `/api/categorias`     | Árbol de categorías activas (2 niveles: raíces con `children`).       |
+| GET    | `/api/productos`      | Listado paginado. Params: `categoria` (slug raíz incluye sus hojas), `genero` (`HOMBRE\|MUJER\|UNISEX`), `feromonas` (bool), `disponibilidad` (`EN_STOCK\|SIN_STOCK\|BAJO_ENCARGO`), `q`, `orden` (`novedades\|mas_vendidos`), `page`, `size`. |
 | GET    | `/api/productos/{id}` | Detalle (404 si no existe/inactivo).                                  |
+| GET    | `/api/config`         | `{ whatsappNumber }`.                                                  |
+
+**Auth:**
+
+| Método | Ruta              | Descripción                                  |
+| ------ | ----------------- | -------------------------------------------- |
+| POST   | `/api/auth/login` | `{ email, password }` → `{ token }` (401 si inválido). |
+
+**Admin** (requiere `Authorization: Bearer <token>` con ROLE_ADMIN; incluye precio):
+
+| Método | Ruta                              | Descripción                                            |
+| ------ | --------------------------------- | ------------------------------------------------------ |
+| GET    | `/api/admin/productos`            | Todos (incl. inactivos). Filtros `activo`, `disponibilidad`, `liquidacion`, `categoria`, `q`, paginado. |
+| GET    | `/api/admin/productos/{id}`       | Detalle admin.                                         |
+| POST   | `/api/admin/productos`            | Crear (201).                                           |
+| PUT    | `/api/admin/productos/{id}`       | Editar (reemplazo completo).                           |
+| PATCH  | `/api/admin/productos/{id}/estado`| Activar/desactivar (`{ activo }`).                     |
+| DELETE | `/api/admin/productos/{id}`       | Borrar (204).                                          |
+| POST   | `/api/admin/uploads`              | Subida multipart (`file`: png/jpg/webp) → `{ url }`.   |
+
+Las imágenes subidas se sirven en `GET /media/**` (público).
 
 ## Variables de entorno
 
-| Variable      | Por defecto                                  | Dónde     |
-| ------------- | -------------------------------------------- | --------- |
-| `DB_URL`      | `jdbc:mariadb://localhost:3306/gloria_catalogo` | backend |
-| `DB_USER`     | `gloria`                                     | backend   |
-| `DB_PASSWORD` | `gloria`                                     | backend   |
-| `SERVER_PORT` | `8080`                                       | backend   |
-| `CORS_ORIGIN` | `http://localhost:5173`                      | backend   |
-| `VITE_API_URL`| `/api`                                       | frontend  |
+Secretos solo por `backend/application-local.yml` (gitignoreado) o por entorno; **nunca** en git.
 
-## Roadmap (fases siguientes)
+| Variable         | Por defecto / ejemplo                            | Dónde    |
+| ---------------- | ------------------------------------------------ | -------- |
+| `DB_URL`         | `jdbc:mariadb://localhost:3306/gloria_catalogo`  | backend  |
+| `DB_USER`        | `gloria`                                         | backend  |
+| `DB_PASSWORD`    | `gloria`                                         | backend  |
+| `SERVER_PORT`    | `8080`                                           | backend  |
+| `CORS_ORIGIN`    | `http://localhost:5173`                          | backend  |
+| `JWT_SECRET`     | (requerido, ≥32 caracteres)                      | backend  |
+| `JWT_EXP_MIN`    | `240`                                            | backend  |
+| `ADMIN_EMAIL`    | p. ej. `gloria@gloria.local`                     | backend  |
+| `ADMIN_PASSWORD` | (tu contraseña de admin)                         | backend  |
+| `WHATSAPP_NUMBER`| `34619841594`                                    | backend  |
+| `MEDIA_PATH`     | `./media`                                        | backend  |
+| `VITE_API_URL`   | `/api`                                           | frontend |
 
-Seguridad (Spring Security + JWT), zona de clientes (favoritos), panel de
-administración y notificaciones por email. La estructura ya deja los huecos
-preparados (ver `SecurityConfig`, props JWT comentadas, rutas `/favoritos` y
-`/admin`).
+## Roadmap
+
+Hecho: catálogo público (fase 1) y **auth + panel/almacén admin + subida de
+imágenes** (fase 2 backend). Pendiente: **rediseño del frontend** (consumir la
+API nueva: árbol de categorías, sin precio, filtros género/disponibilidad/
+feromonas, login y panel admin), zona de clientes (favoritos) y notificaciones
+por email.
+
+> Nota: el frontend de la fase 1 usa slugs y filtros antiguos (`cuidado`,
+> `cabello`, orden por precio, lectura de `precio`); se actualiza en el rediseño.
