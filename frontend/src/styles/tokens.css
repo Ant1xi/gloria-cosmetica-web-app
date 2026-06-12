@@ -1,0 +1,35 @@
+/* Design tokens de Gloria. Única fuente de color/tipografía/medidas.
+   Los componentes referencian SOLO estas variables (nada de hex sueltos). */
+:root {
+  /* Marrones / fondo */
+  --negro: #0f0a06;
+  --espresso: #1a120b;
+  --cacao: #251810;
+  --moca: #2c1d11;
+  --cuero: #6b4a2c;
+
+  /* Oro */
+  --oro: #c8973f;
+  --oro-2: #e0ba6a;
+  --oro-claro: #f0dba6;
+
+  /* Crema */
+  --crema: #f4ecdd;
+  --crema-suave: rgba(244, 236, 221, 0.72);
+  --crema-tenue: rgba(244, 236, 221, 0.46);
+
+  /* Superficies / líneas */
+  --vidrio: rgba(40, 28, 17, 0.55);
+  --linea: rgba(200, 151, 63, 0.28);
+
+  /* Tipografías */
+  --d: 'Cormorant Garamond', Georgia, serif; /* display */
+  --cin: 'Cinzel', serif; /* eyebrows / botones */
+  --c: 'Jost', system-ui, sans-serif; /* cuerpo */
+  --ar: 'Amiri', serif; /* árabe */
+
+  /* Medidas */
+  --max: 1180px;
+  --sombra: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  --radio: 6px;
+}

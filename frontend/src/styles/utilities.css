@@ -1,0 +1,42 @@
+/* Utilidades compartidas reutilizadas por varias secciones. */
+
+.container {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 5vw, 34px);
+}
+
+.eyebrow {
+  font-family: var(--cin);
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+/* Texto árabe: RTL + tipografía Amiri. El layout global sigue siendo LTR. */
+.arabic {
+  font-family: var(--ar);
+  direction: rtl;
+  color: var(--oro);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hilo dorado divisor (decorativo). */
+.gold-divider {
+  height: 1px;
+  max-width: var(--max);
+  margin-inline: auto;
+  background: linear-gradient(90deg, transparent, var(--oro), transparent);
+}
