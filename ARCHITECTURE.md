@@ -37,19 +37,22 @@ de seguridad corre antes del dispatcher).
 
 ```
 frontend/src/
-├─ api/         # client.js (axios) + categorias.js / productos.js
-├─ hooks/       # useProductos, useCategorias, useDestacados, useCarousel,
-│               #   useReveal, useDebouncedValue, useMediaQuery
-├─ lib/         # constants (nav, orden, WhatsApp), format, whatsapp
+├─ api/         # client.js (axios + token JWT) + categorias/productos/config/auth/admin
+├─ context/     # AuthContext (hook) + AuthProvider (token en localStorage)
+├─ hooks/       # useProductos, useCategorias, useDestacados, useAdminProductos,
+│               #   useConfig, useWhatsApp, useCarousel, useReveal, useMediaQuery…
+├─ lib/         # constants (nav/orden/género), whatsapp, authToken, categorias (flatten)
 ├─ styles/      # tokens.css (variables) · base.css · utilities.css
 ├─ assets/      # MarbleBackground, SvgDefs (#arco/#crown/#star8), productIcons
-├─ components/  # layout/ · sections/ · catalog/ · common/  (cada uno con su .css)
-└─ pages/       # CatalogPage (la principal) + stubs (detalle, favoritos, admin)
+├─ components/  # layout/ · sections/ · catalog/ (Badges…) · common/ · admin/  (cada uno con su .css)
+└─ pages/       # CatalogPage (público) · admin/ (login + listado + formulario) · stubs
 ```
 
 Reglas: componentes pequeños y presentacionales; el fetch vive en hooks; **solo
-tokens** en el CSS (nada de hex sueltos, sin Tailwind). La categoría del catálogo
-vive en la URL (`?categoria=`) para que los enlaces del menú la preseleccionen.
+tokens** en el CSS (sin hex sueltos, sin Tailwind). La categoría pública vive en
+la URL (`?categoria=`); **sin precio** en el catálogo público (sí en el admin).
+El área `/admin` tiene marco propio (`AdminLayout`) y se protege con `RequireAuth`
++ el token JWT que adjunta `api/client.js`.
 
 ## Dónde tocar para añadir…
 

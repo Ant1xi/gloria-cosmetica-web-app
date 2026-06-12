@@ -116,13 +116,18 @@ Secretos solo por `backend/application-local.yml` (gitignoreado) o por entorno; 
 | `MEDIA_PATH`     | `./media`                                        | backend  |
 | `VITE_API_URL`   | `/api`                                           | frontend |
 
+## Panel de administración
+
+La admin entra en **`http://localhost:5173/admin/login`** con el `ADMIN_EMAIL` /
+`ADMIN_PASSWORD` configurados. Desde ahí gestiona el catálogo (alta/edición,
+activar-desactivar, borrar) y sube imágenes. El catálogo público no muestra
+precios; el panel sí (uso interno).
+
 ## Roadmap
 
-Hecho: catálogo público (fase 1) y **auth + panel/almacén admin + subida de
-imágenes** (fase 2 backend). Pendiente: **rediseño del frontend** (consumir la
-API nueva: árbol de categorías, sin precio, filtros género/disponibilidad/
-feromonas, login y panel admin), zona de clientes (favoritos) y notificaciones
-por email.
-
-> Nota: el frontend de la fase 1 usa slugs y filtros antiguos (`cuidado`,
-> `cabello`, orden por precio, lectura de `precio`); se actualiza en el rediseño.
+Hecho: catálogo público (fase 1), **auth + panel/almacén admin + subida de
+imágenes** (fase 2 backend) y el **frontend de fase 2** (árbol de categorías, sin
+precio, badges de disponibilidad/liquidación, filtros género/feromonas en
+perfumes, WhatsApp desde `/api/config`, login y panel admin). Pendiente: el
+**carrusel 3D de presentación** (coverflow), zona de clientes (favoritos) y
+notificaciones por email.
