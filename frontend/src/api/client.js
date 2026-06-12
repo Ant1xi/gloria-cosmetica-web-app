@@ -1,14 +1,24 @@
 import axios from 'axios'
 
+import { getToken } from '../lib/authToken'
+
 /**
  * Cliente axios único. La base sale de VITE_API_URL (en dev "/api" via proxy de
- * Vite). El interceptor normaliza los errores a { status, message, canceled }
- * para que los hooks/estados los muestren igual.
+ * Vite). El interceptor de petición adjunta el JWT de la admin si existe (los
+ * endpoints públicos lo ignoran); el de respuesta normaliza los errores.
  */
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? '/api',
   timeout: 12000,
   headers: { Accept: 'application/json' },
+})
+
+apiClient.interceptors.request.use((config) => {
+  const token = getToken()
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
 })
 
 apiClient.interceptors.response.use(
