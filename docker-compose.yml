@@ -1,0 +1,28 @@
+# MariaDB para desarrollo (vía alternativa a una instalación local).
+# Uso:  docker compose up -d        (arranca la BD en localhost:3306)
+#       docker compose down         (para la BD; conserva el volumen)
+# Si ya tienes un MariaDB local en el 3306, NO uses esto a la vez (conflicto de puerto):
+# elige una de las dos vías. Las credenciales viven en variables de entorno (.env, ignorado),
+# con valores de desarrollo por defecto. NUNCA pongas contraseñas reales en git.
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: gloria-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-gloria_catalogo}
+      MARIADB_USER: ${DB_USER:-gloria}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-gloria}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change-me-in-env}
+    ports:
+      - "3306:3306"
+    volumes:
+      - gloria-mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  gloria-mariadb-data:

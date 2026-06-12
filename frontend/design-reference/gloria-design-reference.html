@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloria · Perfumería &amp; Cosmética Árabe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#0F0A06;--espresso:#1A120B;--cacao:#251810;--moca:#34241699;--cuero:#6B4A2C;
+    --oro:#C8973F;--oro-2:#E0BA6A;--oro-claro:#F0DBA6;
+    --crema:#F4ECDD;--crema-suave:rgba(244,236,221,.72);--crema-tenue:rgba(244,236,221,.46);
+    --vidrio:rgba(40,28,17,.55);--linea:rgba(200,151,63,.28);
+    --d:"Cormorant Garamond",Georgia,serif;--cin:"Cinzel",serif;--c:"Jost",system-ui,sans-serif;--ar:"Amiri",serif;
+    --max:1180px;--sombra:0 30px 70px -30px rgba(0,0,0,.85);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:clamp(15px,1.05vw,17px)}
+  body{font-family:var(--c);color:var(--crema);line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--negro);overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .marble{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+  .vign{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(15,10,6,.75) 100%)}
+  .contenedor{max-width:var(--max);margin:0 auto;padding:0 clamp(18px,5vw,34px)}
+  .eyebrow{font-family:var(--cin);font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--oro)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(15,10,6,.92),rgba(15,10,6,.55) 70%,transparent);backdrop-filter:blur(8px)}
+  .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;gap:10px}
+  .nav .lz{display:flex;gap:26px}
+  .nav .rz{display:flex;justify-content:flex-end;gap:18px;align-items:center}
+  .nav a.lnk{font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--crema-suave);transition:color .2s}
+  .nav a.lnk:hover{color:var(--oro-claro)}
+  .emblema{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--oro)}
+  .emblema .crown{width:30px;height:18px}
+  .emblema .nombre{font-family:var(--cin);font-size:1.5rem;letter-spacing:5px;color:var(--crema);line-height:1}
+  .emblema .sub{font-family:var(--ar);font-size:.8rem;color:var(--oro);letter-spacing:1px}
+  .cta{font-family:var(--cin);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--oro);color:var(--oro-claro);padding:11px 20px;border-radius:2px;transition:.3s;white-space:nowrap}
+  .cta:hover{background:linear-gradient(135deg,var(--oro-2),var(--oro));color:var(--negro)}
+  .burger{display:none;background:none;border:none;color:var(--oro-claro);cursor:pointer}
+  .mmenu{display:none;flex-direction:column;background:rgba(20,14,9,.97);border-top:1px solid var(--linea)}
+  .mmenu.open{display:flex}
+  .mmenu a{padding:13px clamp(18px,5vw,34px);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--crema-suave);border-bottom:1px solid rgba(200,151,63,.1)}
+
+  /* HERO */
+  .hero{position:relative;padding:clamp(40px,7vw,70px) 0 clamp(60px,9vw,110px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero .arabe{font-family:var(--ar);font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--oro);direction:rtl;margin-bottom:10px}
+  .hero h1{font-family:var(--d);font-weight:500;font-size:clamp(2.8rem,6.2vw,5rem);line-height:1.02;letter-spacing:.5px;margin:6px 0 0}
+  .hero h1 .gold{display:block;font-style:italic;color:var(--oro-2);background:linear-gradient(180deg,var(--oro-claro),var(--oro));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{max-width:440px;color:var(--crema-suave);font-weight:300;font-size:1.06rem;margin:22px 0 32px}
+  .btn{font-family:var(--cin);font-size:.74rem;letter-spacing:2px;text-transform:uppercase;padding:15px 30px;border-radius:2px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:9px;transition:.3s}
+  .btn-oro{background:linear-gradient(135deg,var(--oro-2),var(--oro));color:var(--negro);box-shadow:0 14px 34px -14px rgba(200,151,63,.7)}
+  .btn-oro:hover{transform:translateY(-2px)}
+  .btn-linea{border-color:var(--linea);color:var(--oro-claro);margin-left:10px}
+  .btn-linea:hover{border-color:var(--oro);background:rgba(200,151,63,.1)}
+  .hero-fig{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px}
+  .hero-halo{position:absolute;width:min(420px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,151,63,.32),transparent 62%)}
+  .hero-ring{position:absolute;width:min(330px,62%);aspect-ratio:1;border:1px solid var(--linea);border-radius:50%}
+  .hero-ring::after{content:"";position:absolute;inset:14px;border:1px solid rgba(200,151,63,.16);border-radius:50%}
+  .hero-prod{position:relative;height:clamp(300px,42vw,440px);filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+  .hero-prod img{height:100%;width:auto;object-fit:contain}
+
+  /* TIRA SUPERIOR oro */
+  .hr-oro{height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent);margin:0 auto;max-width:var(--max)}
+
+  /* BENEFICIOS */
+  .benef{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:clamp(40px,6vw,64px) 0}
+  .benef .it{text-align:center;padding:0 14px}
+  .benef .ic{width:46px;height:46px;color:var(--oro);margin:0 auto 14px}
+  .benef h4{font-family:var(--d);font-size:1.45rem;font-weight:600;color:var(--crema);margin-bottom:6px}
+  .benef p{font-weight:300;font-size:.9rem;color:var(--crema-suave)}
+
+  /* SECCIONES */
+  .sec{padding:clamp(34px,6vw,60px) 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto clamp(30px,5vw,46px)}
+  .sec-head .et-ar{font-family:var(--ar);color:var(--oro);font-size:1.5rem;direction:rtl}
+  .sec-head h2{font-family:var(--d);font-size:clamp(2rem,4.6vw,2.9rem);font-weight:500;color:var(--crema);margin:2px 0 6px}
+  .sec-head .deco{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+  .sec-head .deco span{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--oro))}
+  .sec-head .deco span.r{background:linear-gradient(90deg,var(--oro),transparent)}
+  .sec-head .deco svg{width:18px;height:18px;color:var(--oro)}
+  .sec-head p{color:var(--crema-suave);font-weight:300;margin-top:10px}
+
+  /* CARRUSEL */
+  .carru{position:relative}
+  .track-wrap{overflow:hidden}
+  .track{display:flex;gap:24px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+  .track .card{width:clamp(240px,72vw,282px)}
+  .arrow{position:absolute;top:42%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:rgba(20,14,9,.8);color:var(--oro-claro);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;transition:.25s}
+  .arrow:hover{background:linear-gradient(135deg,var(--oro-2),var(--oro));color:var(--negro);border-color:transparent}
+  .arrow.prev{left:-10px}.arrow.next{right:-10px}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:26px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(200,151,63,.3);cursor:pointer;transition:.25s}
+  .dot.on{background:var(--oro);width:22px;border-radius:99px}
+
+  /* CARD */
+  .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr))}
+  .card{flex:0 0 auto;position:relative;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;
+    background:linear-gradient(165deg,rgba(52,36,22,.6),rgba(26,18,11,.7));border:1px solid var(--linea);
+    backdrop-filter:blur(4px);box-shadow:0 16px 40px -26px rgba(0,0,0,.9);transition:transform .35s,box-shadow .35s,border-color .35s}
+  .card:hover{transform:translateY(-7px);box-shadow:var(--sombra);border-color:var(--oro)}
+  .foto-wrap{position:relative;padding:24px 24px 4px}
+  .foto-oro{-webkit-clip-path:url(#arco);clip-path:url(#arco);background:linear-gradient(160deg,var(--oro-2),var(--oro));padding:2px;width:78%;margin:0 auto}
+  .foto{-webkit-clip-path:url(#arco);clip-path:url(#arco);position:relative;aspect-ratio:3/4;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:radial-gradient(72% 55% at 50% 30%,rgba(150,110,55,.34),transparent 68%),linear-gradient(165deg,#2a1c12,#0f0a06)}
+  .foto.ph{color:var(--oro-claro)}
+  .foto img{width:100%;height:100%;object-fit:contain;padding:14px 12px 20px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+  .foto .ic{width:46%;opacity:.85}
+  .foto .lbl{position:absolute;bottom:12px;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--crema-tenue)}
+  .cb{padding:14px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .cb .nar{font-family:var(--ar);color:var(--oro);font-size:1rem;direction:rtl;text-align:right}
+  .cb h3{font-family:var(--d);font-size:1.4rem;font-weight:600;line-height:1.12;margin:0 0 6px;color:var(--crema)}
+  .cb .desc{font-size:.85rem;color:var(--crema-suave);font-weight:300;flex:1}
+  .props{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 15px}
+  .prop{font-size:.64rem;letter-spacing:.5px;text-transform:uppercase;background:rgba(200,151,63,.1);border:1px solid var(--linea);color:var(--oro-claro);padding:5px 9px;border-radius:2px}
+  .cf{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--linea);padding-top:13px;flex-wrap:wrap}
+  .precio{font-family:var(--d);font-size:1.5rem;font-weight:600;color:var(--oro-2)}
+  .precio small{font-size:.74rem;color:var(--crema-tenue);font-weight:400}
+  .wa{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linea);color:var(--crema);font-family:var(--cin);font-size:.64rem;letter-spacing:1.5px;text-transform:uppercase;padding:9px 13px;border-radius:2px;transition:.25s}
+  .wa:hover{background:linear-gradient(135deg,var(--oro-2),var(--oro));color:var(--negro);border-color:transparent}
+  .wa svg{width:14px;height:14px}
+
+  /* SERVICIOS */
+  .serv{padding:clamp(40px,7vw,72px) 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);margin:clamp(24px,4vw,40px) 0;background:linear-gradient(180deg,rgba(26,18,11,.4),rgba(15,10,6,.2))}
+  .serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 20px}
+  .serv .it{text-align:center;padding:0 8px}
+  .serv .ic{width:40px;height:40px;color:var(--oro);margin:0 auto 12px}
+  .serv h5{font-family:var(--cin);font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--crema);margin-bottom:6px}
+  .serv p{font-weight:300;font-size:.82rem;color:var(--crema-suave)}
+
+  /* CTA banda */
+  .cta-banda{text-align:center;padding:clamp(48px,8vw,90px) 0}
+  .cta-banda .arabe{font-family:var(--ar);color:var(--oro);font-size:clamp(1.6rem,4vw,2.1rem);direction:rtl}
+  .cta-banda h2{font-family:var(--d);font-size:clamp(2rem,5vw,3rem);font-weight:500;margin:8px 0 12px;color:var(--crema)}
+  .cta-banda p{color:var(--crema-suave);font-weight:300;max-width:520px;margin:0 auto 28px}
+
+  /* FOOTER */
+  footer{padding:clamp(48px,7vw,64px) 0 30px;border-top:1px solid var(--linea);background:rgba(15,10,6,.6)}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(28px,5vw,46px)}
+  .foot h4{font-family:var(--d);font-size:1.3rem;color:var(--oro-claro);margin-bottom:14px}
+  .foot p,.foot li{font-weight:300;font-size:.9rem;color:var(--crema-suave)}
+  .foot ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .foot a:hover{color:var(--oro-claro)}
+  .foot .em{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;color:var(--oro)}
+  .foot .em .nombre{font-family:var(--cin);font-size:1.5rem;letter-spacing:4px;color:var(--crema)}
+  .copy{margin-top:38px;padding-top:20px;border-top:1px solid rgba(200,151,63,.16);text-align:center;font-size:.74rem;color:var(--crema-tenue);letter-spacing:.5px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+  .reveal.vis{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero p{margin-left:auto;margin-right:auto}
+    .hero-fig{order:-1;min-height:300px}
+    .benef{grid-template-columns:1fr;gap:34px}
+    .serv-grid{grid-template-columns:repeat(2,1fr)}
+    .nav .lz{display:none}.nav{grid-template-columns:auto 1fr auto}.burger{display:block}
+    .nav .rz .cta{display:none}
+    .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
+  }
+  @media(max-width:520px){.foot{grid-template-columns:1fr}.foto-oro{width:66%}.arrow.prev{left:0}.arrow.next{right:0}}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}.track{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- MÁRMOL -->
+<svg class="marble" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="stone" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.016" numOctaves="6" seed="9" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feComponentTransfer in="g" result="c"><feFuncR type="gamma" amplitude="1" exponent="2.6" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="2.6" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="2.6" offset="0"/></feComponentTransfer>
+    </filter>
+    <radialGradient id="floor" cx="50%" cy="0%" r="120%"><stop offset="0%" stop-color="#2a1d12"/><stop offset="55%" stop-color="#170f09"/><stop offset="100%" stop-color="#0c0805"/></radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#floor)"/>
+  <rect width="100%" height="100%" filter="url(#stone)" opacity="0.5" style="mix-blend-mode:soft-light"/>
+  <g fill="none" stroke="#C8973F" stroke-width="1" opacity="0.10">
+    <path d="M-50,160 C200,120 360,260 620,200 S1000,120 1500,240"/>
+    <path d="M-50,520 C260,470 420,610 760,540 S1200,470 1600,600"/>
+    <path d="M-50,900 C220,840 480,980 820,900 S1180,820 1600,960"/>
+    <path d="M200,-40 C260,300 120,520 300,860 S260,1200 360,1500" opacity="0.6"/>
+    <path d="M1100,-40 C1180,320 1020,560 1220,920" opacity="0.6"/>
+  </g>
+</svg>
+<div class="vign"></div>
+
+<!-- DEFS arco / iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="arco" clipPathUnits="objectBoundingBox"><path d="M0,1 L0,0.42 Q0.08,0.05 0.5,0 Q0.92,0.05 1,0.42 L1,1 Z"/></clipPath>
+  </defs>
+  <symbol id="star8" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></symbol>
+  <symbol id="crown" viewBox="0 0 60 36"><path d="M6 30h48l-4-20-10 9-10-15-10 15-10-9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6" cy="9" r="2.4" fill="currentColor"/><circle cx="54" cy="9" r="2.4" fill="currentColor"/><circle cx="30" cy="3" r="2.4" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+  <div class="contenedor nav">
+    <div class="lz">
+      <a class="lnk" href="#perfumes">Perfumes</a>
+      <a class="lnk" href="#cuidado">Piel</a>
+      <a class="lnk" href="#cabello">Cabello</a>
+    </div>
+    <a class="emblema" href="#inicio">
+      <svg class="crown" viewBox="0 0 60 36"><use href="#crown"/></svg>
+      <span class="nombre">GLORIA</span>
+      <span class="sub">عطور ومستحضرات</span>
+    </a>
+    <div class="rz">
+      <a class="cta" href="#contacto">Pedir por WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+  <nav class="mmenu" id="mmenu">
+    <a href="#perfumes">Perfumes</a><a href="#cuidado">Cuidado de la piel</a><a href="#cabello">Cabello &amp; Cosmética</a><a href="#contacto">Pedir por WhatsApp</a>
+  </nav>
+</header>
+
+<section class="hero contenedor" id="inicio">
+  <div class="hero-grid">
+    <div class="reveal">
+      <div class="arabe">عطور الشرق الأصيلة</div>
+      <span class="eyebrow">Perfumería &amp; Cosmética Árabe</span>
+      <h1>El arte del<span class="gold">perfume árabe</span></h1>
+      <p>Oud, almizcle, ámbar y rosa. Fragancias originales de las mejores casas y cosmética natural, seleccionadas a mano por Gloria.</p>
+      <div>
+        <a class="btn btn-oro" href="#perfumes">Ver la colección</a>
+        <a class="btn btn-linea" href="#contacto">Hacer un pedido</a>
+      </div>
+    </div>
+    <div class="hero-fig reveal">
+      <div class="hero-halo"></div>
+      <div class="hero-ring"></div>
+      <div class="hero-prod"><img id="heroImg" alt="Perfume destacado"></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr-oro"></div>
+
+<section class="benef contenedor">
+  <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><h4>100% Originales</h4><p>Fragancias y cosmética auténticas, nada de imitaciones. Calidad garantizada.</p></div>
+  <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><h4>Asesoramiento</h4><p>Te ayudo a elegir según tus gustos y ocasión. Trato cercano y personal.</p></div>
+  <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><h4>Entrega cercana</h4><p>Recogida y entrega en la zona. Pide cómodo por WhatsApp y lo recibes.</p></div>
+</section>
+
+<section class="sec contenedor" id="coleccion">
+  <div class="sec-head reveal">
+    <div class="et-ar">المجموعة المميزة</div>
+    <h2>Nuestra colección</h2>
+    <div class="deco"><span></span><svg viewBox="0 0 100 100"><use href="#star8"/></svg><span class="r"></span></div>
+    <p>Una selección de las fragancias árabes más deseadas del momento.</p>
+  </div>
+  <div class="carru">
+    <button class="arrow prev" id="cPrev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="arrow next" id="cNext" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    <div class="track-wrap"><div class="track" id="track"></div></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="sec contenedor" id="perfumes">
+  <div class="sec-head reveal"><div class="et-ar">العطور</div><h2>Perfumes árabes</h2><div class="deco"><span></span><svg viewBox="0 0 100 100"><use href="#star8"/></svg><span class="r"></span></div><p>De Lattafa, Armaf, Rasasi, Afnan y más. Eaux de parfum de larga duración.</p></div>
+  <div class="grid" data-grid="perfumes"></div>
+</section>
+
+<section class="serv">
+  <div class="contenedor">
+    <div class="sec-head reveal"><div class="et-ar">لماذا غلوريا</div><h2>Por qué comprar con Gloria</h2></div>
+    <div class="serv-grid">
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7S10 2 7 3s0 4 5 4M12 7s2-5 5-4-0 4-5 4"/></svg><h5>Originales</h5><p>Productos auténticos de marca.</p></div>
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg><h5>Selección</h5><p>Solo lo mejor de cada casa.</p></div>
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg><h5>Trato cercano</h5><p>Atención personal y honesta.</p></div>
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2C9 7 7 9 7 13a5 5 0 0 0 10 0c0-4-2-6-5-11z"/></svg><h5>Cosmética natural</h5><p>Argán, colágeno, caracol y más.</p></div>
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><h5>Entrega zona</h5><p>Recogida y reparto local.</p></div>
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg><h5>Pide por WhatsApp</h5><p>Rápido y sin complicaciones.</p></div>
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg><h5>Novedades</h5><p>Nuevos productos cada semana.</p></div>
+      <div class="it reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v6l8 4 8-4V7"/></svg><h5>Regalo perfecto</h5><p>Ideales para detalles y eventos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contenedor" id="cuidado">
+  <div class="sec-head reveal"><div class="et-ar">العناية بالبشرة</div><h2>Cuidado de la piel</h2><div class="deco"><span></span><svg viewBox="0 0 100 100"><use href="#star8"/></svg><span class="r"></span></div><p>Cremas y aceites con colágeno, caracol, leche de burra y argán.</p></div>
+  <div class="grid" data-grid="cuidado"></div>
+</section>
+
+<section class="sec contenedor" id="cabello">
+  <div class="sec-head reveal"><div class="et-ar">الشعر والتجميل</div><h2>Cabello &amp; Cosmética</h2><div class="deco"><span></span><svg viewBox="0 0 100 100"><use href="#star8"/></svg><span class="r"></span></div><p>Champús, sérums, esmaltes y jabones artesanos.</p></div>
+  <div class="grid" data-grid="cabello"></div>
+</section>
+
+<section class="cta-banda contenedor">
+  <div class="arabe reveal">أهلاً وسهلاً</div>
+  <h2 class="reveal">¿Buscas tu próxima fragancia?</h2>
+  <p class="reveal">Cuéntame qué te gusta y te recomiendo. Hacer un pedido es tan fácil como mandar un mensaje.</p>
+  <a class="btn btn-oro reveal" href="#contacto">Escríbeme por WhatsApp</a>
+</section>
+
+<footer id="contacto">
+  <div class="contenedor foot">
+    <div>
+      <div class="em"><span class="nombre">GLORIA</span><span style="font-family:var(--ar)">عطور ومستحضرات</span></div>
+      <p>Perfumería y cosmética árabe seleccionada a mano. Pedidos y consultas por WhatsApp, con entrega y recogida en la zona.</p>
+    </div>
+    <div><h4>Tienda</h4><ul><li><a href="#perfumes">Perfumes árabes</a></li><li><a href="#cuidado">Cuidado de la piel</a></li><li><a href="#cabello">Cabello &amp; Cosmética</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="#">WhatsApp</a></li><li><a href="#">Instagram</a></li><li>Lun–Sáb · 10:00–21:00</li></ul></div>
+  </div>
+  <div class="contenedor"><p class="copy">© 2026 Gloria · Perfumería &amp; Cosmética Árabe — Diseño de muestra</p></div>
+</footer>
+
+<script>
+const DB={perfumes:[{nom:"Asad · Lattafa",ar:"أسد",desc:"Amaderado intenso: pimienta, café y ámbar. Carácter fuerte.",props:["Amaderado", "Intenso", "Hombre"],precio:"30",med:"100 ml",ic:"frasco"},
+  {nom:"Khamrah · Lattafa",ar:"خمرة",desc:"Gourmand de dátiles, canela y vainilla. Dulce y envolvente.",props:["Gourmand", "Especiado", "Unisex"],precio:"36",med:"100 ml",ic:"frasco"},
+  {nom:"9 PM · Afnan",ar:"نايت أُوض",desc:"Ámbar dulce, vainilla y lavanda. Estela cálida.",props:["Amaderado dulce", "Unisex", "Larga duración"],precio:"32",med:"100 ml",ic:"frasco"},
+  {nom:"Hawas Ice · Rasasi",ar:"هواس",desc:"Acuático fresco con manzana y ámbar. Versátil.",props:["Acuático", "Fresco", "Hombre"],precio:"33",med:"100 ml",ic:"frasco"},
+  {nom:"Yara · Lattafa",ar:"يارا",desc:"Floral afrutado con orquídea y vainilla. Femenino.",props:["Floral", "Femenino", "Dulce"],precio:"28",med:"100 ml",ic:"frasco"},
+  {nom:"Club de Nuit Intense · Armaf",ar:"كلوب دو نوي",desc:"Piña, abedul y almizcle. Amaderado afrutado.",props:["Amaderado", "Hombre", "Icónico"],precio:"34",med:"105 ml",ic:"frasco"},
+  {nom:"Asad Bourbon · Lattafa",ar:"أسد بوربون",desc:"Amaderado avainillado con bourbon. Cálido.",props:["Amaderado", "Cálido", "Unisex"],precio:"31",med:"100 ml",ic:"frasco"},
+  {nom:"Nesaem · Lattafa",ar:"نسائم",desc:"Oriental especiado con fondo ambarado. Elegante.",props:["Oriental", "Especiado", "Unisex"],precio:"29",med:"100 ml",ic:"frasco"}],cuidado:[{nom:"Crema de Colágeno",ar:"كولاجين",desc:"Reafirma, hidrata y suaviza líneas.",props:["Reafirmante", "Hidratante"],precio:"14",med:"50 ml",ic:"tarro"},
+  {nom:"Crema de Caracol",ar:"حلزون",desc:"Regenerador con baba de caracol.",props:["Regenerador", "Natural"],precio:"13",med:"50 ml",ic:"tarro"},
+  {nom:"Crème d'Ânesse",ar:"حليب الأتان",desc:"Nutritiva con leche de burra.",props:["Nutritiva", "Suavizante"],precio:"12",med:"100 ml",ic:"tarro"},
+  {nom:"Aceite de Argán Bio",ar:"أركان",desc:"Argán puro multiusos.",props:["100% natural", "Multiuso"],precio:"10",med:"100 ml",ic:"gota"}],cabello:[{nom:"Argán Collagen Shampoo",ar:"شامبو أركان",desc:"Cubre canas y nutre.",props:["Cubre canas", "Nutritivo"],precio:"11",med:"400 ml",ic:"frasco"},
+  {nom:"Sérum de Queratina",ar:"كيراتين",desc:"Repara puntas y da brillo.",props:["Reparador", "Anti-frizz"],precio:"9",med:"60 ml",ic:"gota"},
+  {nom:"Esmalte Masglo",ar:"طلاء أظافر",desc:"Alta cobertura, color intenso.",props:["Larga duración", "Color"],precio:"6",med:"ud.",ic:"pintalabios"},
+  {nom:"Jabón de belleza",ar:"صابون",desc:"Jabones artesanos de aloe y argán.",props:["Hidratante", "Artesano"],precio:"4",med:"ud.",ic:"tarro"}]};
+  const ICON={
+    frasco:'<svg class="ic" viewBox="0 0 64 96" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="22" y="4" width="20" height="14" rx="2"/><path d="M20 18h24l4 12v54a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V30z"/><line x1="16" y1="44" x2="48" y2="44"/></svg>',
+    tarro:'<svg class="ic" viewBox="0 0 72 86" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="14" y="6" width="44" height="14" rx="3"/><path d="M18 20h36v52a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z"/></svg>',
+    pintalabios:'<svg class="ic" viewBox="0 0 48 96" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 36h20v44a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z"/><path d="M16 36 22 8h4l6 28"/></svg>',
+    gota:'<svg class="ic" viewBox="0 0 64 90" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M32 8C20 30 14 42 14 56a18 18 0 0 0 36 0c0-14-6-26-18-48z"/></svg>'
+  };
+  const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.7-6.2A11.9 11.9 0 1 1 12 24a11.9 11.9 0 0 1-5.7-1.46L.06 24zM6.6 20.1l.36.22a9.9 9.9 0 1 0-3.3-3.34l.24.38-1 3.66 3.7-.92zM18 14.3c-.1-.16-.36-.26-.76-.46s-2.34-1.16-2.7-1.3-.62-.2-.88.2-1 1.3-1.24 1.56-.46.3-.86.1a8.1 8.1 0 0 1-2.38-1.47 9 9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6s.3-.35.44-.53.2-.3.3-.5a.55.55 0 0 0 0-.52c0-.16-.88-2.12-1.2-2.9s-.64-.66-.88-.66h-.74a1.43 1.43 0 0 0-1.03.48 4.35 4.35 0 0 0-1.36 3.24 7.55 7.55 0 0 0 1.58 4 17.3 17.3 0 0 0 6.6 5.83c3.92 1.54 3.92 1 4.63.96a3.93 3.93 0 0 0 2.64-1.86 3.24 3.24 0 0 0 .23-1.86z"/></svg>';
+
+  function foto(p){
+    return p.img ? `<div class="foto"><img loading="lazy" src="${p.img}" alt="${p.nom}"></div>`
+                 : `<div class="foto ph">${ICON[p.ic]||ICON.frasco}<span class="lbl">Tu foto PNG aquí</span></div>`;
+  }
+  function card(p){
+    return `<article class="card reveal">
+      <div class="foto-wrap"><div class="foto-oro">${foto(p)}</div></div>
+      <div class="cb">
+        <div class="nar">${p.ar}</div>
+        <h3>${p.nom}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="props">${p.props.map(x=>`<span class="prop">${x}</span>`).join('')}</div>
+        <div class="cf"><span class="precio">${p.precio}€ <small>· ${p.med}</small></span><a class="wa" href="#contacto">${WA} Pedir</a></div>
+      </div>
+    </article>`;
+  }
+
+  // grids
+  document.querySelectorAll('[data-grid]').forEach(g=>{
+    g.innerHTML=(DB[g.dataset.grid]||[]).map(card).join('');
+  });
+  // hero destacado (placeholder de diseño)
+  document.querySelector('.hero-prod').innerHTML =
+    '<svg viewBox="0 0 120 200" fill="none" stroke="#C8973F" stroke-width="2" style="height:100%"><rect x="44" y="6" width="32" height="22" rx="3"/><path d="M40 28h40l8 22v132a10 10 0 0 1-10 10H42a10 10 0 0 1-10-10V50z"/><line x1="32" y1="92" x2="88" y2="92"/><text x="60" y="130" fill="#C8973F" font-family="serif" font-size="10" text-anchor="middle" stroke="none">TU PNG</text></svg>';
+
+  // carrusel
+  const track=document.getElementById('track');
+  track.innerHTML=DB.perfumes.map(card).join('');
+  const dotsBox=document.getElementById('dots');
+  let idx=0;
+  function perView(){return window.innerWidth<560?1:window.innerWidth<900?2:window.innerWidth<1100?3:4;}
+  function cardW(){const c=track.querySelector('.card');const gap=24;return c?c.getBoundingClientRect().width+gap:300;}
+  function pages(){return Math.max(1, DB.perfumes.length - perView() + 1);}
+  function build(){
+    dotsBox.innerHTML='';
+    const n=pages();
+    for(let i=0;i<n;i++){const d=document.createElement('span');d.className='dot'+(i===idx?' on':'');d.onclick=()=>{idx=i;upd();};dotsBox.appendChild(d);}
+  }
+  function upd(){
+    idx=Math.max(0,Math.min(idx,pages()-1));
+    track.style.transform=`translateX(${-idx*cardW()}px)`;
+    [...dotsBox.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
+  }
+  document.getElementById('cPrev').onclick=()=>{idx--;upd();};
+  document.getElementById('cNext').onclick=()=>{idx++;upd();};
+  let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();upd();},150);});
+  build();upd();
+
+  // menú móvil
+  const b=document.getElementById('burger'),mm=document.getElementById('mmenu');
+  b.addEventListener('click',()=>mm.classList.toggle('open'));
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
