@@ -128,6 +128,6 @@ precios; el panel sí (uso interno).
 Hecho: catálogo público (fase 1), **auth + panel/almacén admin + subida de
 imágenes** (fase 2 backend) y el **frontend de fase 2** (árbol de categorías, sin
 precio, badges de disponibilidad/liquidación, filtros género/feromonas en
-perfumes, WhatsApp desde `/api/config`, login y panel admin). Pendiente: el
-**carrusel 3D de presentación** (coverflow), zona de clientes (favoritos) y
-notificaciones por email.
+perfumes, **carrusel 3D coverflow** de destacados, WhatsApp desde `/api/config`,
+login y panel admin). Pendiente: zona de clientes (favoritos) y notificaciones
+por email.
