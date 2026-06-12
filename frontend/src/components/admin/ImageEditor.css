@@ -1,0 +1,39 @@
+.imageeditor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.imageeditor__actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.imageeditor__replace {
+  font-family: var(--cin);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+  border: 1px solid var(--oro);
+  border-radius: 2px;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+.imageeditor__remove {
+  font-size: 0.78rem;
+  color: var(--crema-tenue);
+  background: none;
+  border: none;
+}
+.imageeditor__remove:hover {
+  color: #e9a08f;
+}
+
+.imageeditor__note {
+  font-size: 0.74rem;
+  color: var(--crema-tenue);
+  text-align: center;
+}
