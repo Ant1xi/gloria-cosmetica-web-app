@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: catalogo
+
+  datasource:
+    url: ${DB_URL:jdbc:mariadb://localhost:3306/gloria_catalogo}
+    username: ${DB_USER:gloria}
+    password: ${DB_PASSWORD:gloria}
+    # El driver se deduce de la URL jdbc:mariadb:// — no hace falta driver-class-name.
+
+  jpa:
+    hibernate:
+      ddl-auto: validate          # Flyway es el dueño del esquema; JPA solo valida que casa.
+    open-in-view: false           # nada de sesión perezosa fuera de la capa de servicio.
+    properties:
+      hibernate:
+        format_sql: false
+        # NO fijar hibernate.dialect: Hibernate 7 autodetecta MariaDB
+        # (fijar MariaDBDialect dispara el aviso HHH90000025).
+
+  flyway:
+    enabled: true
+    # locations por defecto: classpath:db/migration  (V1__*.sql, V2__*.sql)
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    # Origen del front (Vite dev). Overridable por entorno en despliegue.
+    allowed-origin: ${CORS_ORIGIN:http://localhost:5173}
+
+# ---------------------------------------------------------------------------
+# FASE 2 — Seguridad (JWT). Hueco reservado; intencionadamente vacío ahora.
+# Al añadir Spring Security, estas propiedades activan el resource server:
+#   spring.security.oauth2.resourceserver.jwt.issuer-uri: <url-emisor>
+#   (o app.security.jwt.secret para JWT auto-emitido)
+# Sin propiedades de seguridad no se requiere SecurityFilterChain para arrancar.
+# ---------------------------------------------------------------------------
