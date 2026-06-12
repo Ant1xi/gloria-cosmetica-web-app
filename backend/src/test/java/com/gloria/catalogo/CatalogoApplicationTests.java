@@ -1,13 +1,11 @@
 package com.gloria.catalogo;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class CatalogoApplicationTests {
+/** Carga del contexto (con los secretos de prueba de {@link AbstractApiTest}). */
+class CatalogoApplicationTests extends AbstractApiTest {
 
-	@Test
-	void contextLoads() {
-	}
-
+    @Test
+    void contextLoads() {
+    }
 }
