@@ -1,0 +1,17 @@
+# Config local de desarrollo — EJEMPLO.
+# Copia este fichero a  backend/application-local.yml  y pon tus valores.
+# Spring lo carga automáticamente (spring.config.import en application.yml).
+# application-local.yml está gitignoreado: NUNCA subas secretos a git.
+# (Alternativa: define las mismas claves como variables de entorno.)
+app:
+  security:
+    jwt:
+      # >= 32 caracteres. Genera uno aleatorio, no reutilices este.
+      secret: cambia-esto-por-un-secreto-largo-de-32-caracteres-minimo
+  admin:
+    email: gloria@example.com
+    password: cambia-esta-contrasena
+  whatsapp:
+    number: "34619841594"
+  media:
+    path: ./media

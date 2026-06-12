@@ -4,6 +4,11 @@
 !.env.example
 *-local.properties
 *.local
+application-local.yml
+
+# ---- Uploaded media (runtime, never commit) ----
+media/
+backend/media/
 
 # ---- Java / Maven (backend) ----
 target/
