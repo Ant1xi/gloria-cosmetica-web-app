@@ -1,4 +1,4 @@
-import { buildWhatsAppUrl } from '../../lib/whatsapp'
+import { useWhatsAppUrl } from '../../hooks/useWhatsApp'
 
 import './WhatsAppButton.css'
 
@@ -15,10 +15,11 @@ function WhatsAppGlyph() {
  * PLACEHOLDER: el número real se configura en lib/constants.js.
  */
 export default function WhatsAppButton({ product, label = 'Pedir' }) {
+  const url = useWhatsAppUrl(product)
   return (
     <a
       className="wa"
-      href={buildWhatsAppUrl(product)}
+      href={url ?? '#'}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Pedir ${product?.nombre ?? ''} por WhatsApp`.trim()}

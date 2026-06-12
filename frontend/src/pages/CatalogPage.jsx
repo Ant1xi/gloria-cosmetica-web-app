@@ -14,13 +14,14 @@ import ServicesBand from '../components/sections/ServicesBand'
 import { useCategorias } from '../hooks/useCategorias'
 import { useDestacados } from '../hooks/useDestacados'
 import { useProductos } from '../hooks/useProductos'
-import { CATALOGO_ANCHOR } from '../lib/constants'
+import { CATALOGO_ANCHOR, PERFUMES_SLUG } from '../lib/constants'
 import './CatalogPage.css'
 
 const EXTRA_INICIAL = {
   q: '',
-  precioMin: '',
-  precioMax: '',
+  genero: '',
+  feromonas: false,
+  disponibilidad: '',
   orden: 'novedades',
   page: 0,
   size: 12,
@@ -36,9 +37,14 @@ export default function CatalogPage() {
   const categoria = searchParams.get('categoria') ?? ''
   const [extra, setExtra] = useState(EXTRA_INICIAL)
 
-  // Al cambiar de categoría (menú o filtro), vuelve a la primera página.
+  // Al cambiar de categoría: vuelve a la primera página y, si la categoría no es
+  // Perfumes, limpia género/feromonas (solo aplican a perfumes).
   useEffect(() => {
-    setExtra((e) => (e.page === 0 ? e : { ...e, page: 0 }))
+    setExtra((e) => {
+      const fueraDePerfumes = categoria !== PERFUMES_SLUG && (e.genero || e.feromonas)
+      if (e.page === 0 && !fueraDePerfumes) return e
+      return { ...e, page: 0, ...(fueraDePerfumes ? { genero: '', feromonas: false } : {}) }
+    })
   }, [categoria])
 
   const filters = useMemo(() => ({ ...extra, categoria }), [extra, categoria])
@@ -91,7 +97,7 @@ export default function CatalogPage() {
         <SectionHead
           arabic="العطور"
           title="Nuestros productos"
-          subtitle="Perfumes, cuidado de la piel y cabello. Filtra y encuentra el tuyo."
+          subtitle="Perfumes y cosmética. Filtra por categoría, género y más."
         />
         <FilterBar categorias={categorias} value={filters} onChange={handleFilterChange} />
         <ProductGrid

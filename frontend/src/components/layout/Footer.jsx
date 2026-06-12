@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 
-import { buildWhatsAppUrl } from '../../lib/whatsapp'
+import { useWhatsAppUrl } from '../../hooks/useWhatsApp'
 import './Footer.css'
 
 /** Pie con marca, enlaces de tienda y contacto. */
 export default function Footer() {
+  const whatsappUrl = useWhatsAppUrl()
   return (
     <footer className="footer" id="contacto">
       <div className="container footer__cols">
@@ -28,10 +29,10 @@ export default function Footer() {
               <Link to="/?categoria=perfumes">Perfumes árabes</Link>
             </li>
             <li>
-              <Link to="/?categoria=cuidado">Cuidado de la piel</Link>
+              <Link to="/?categoria=cosmetica">Cosmética</Link>
             </li>
             <li>
-              <Link to="/?categoria=cabello">Cabello &amp; Cosmética</Link>
+              <Link to="/?categoria=cremas-faciales">Cremas faciales</Link>
             </li>
           </ul>
         </div>
@@ -40,7 +41,7 @@ export default function Footer() {
           <h4>Contacto</h4>
           <ul>
             <li>
-              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl ?? '#'} target="_blank" rel="noopener noreferrer">
                 WhatsApp
               </a>
             </li>

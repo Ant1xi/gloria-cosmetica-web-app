@@ -1,13 +1,16 @@
 import { Search } from 'lucide-react'
 
-import { ORDEN_OPTIONS } from '../../lib/constants'
+import { GENERO_OPTIONS, ORDEN_OPTIONS, PERFUMES_SLUG } from '../../lib/constants'
 import './FilterBar.css'
 
 /**
- * Barra de filtros controlada. Cada control emite onChange({ campo: valor }).
- * El debounce de la búsqueda lo hace el hook, no este componente.
+ * Barra de filtros controlada (API pública, sin precio). Categoría como árbol
+ * (Cosmética con subcategorías); género y feromonas solo se muestran en Perfumes.
+ * El debounce de la búsqueda lo hace el hook.
  */
 export default function FilterBar({ categorias, value, onChange }) {
+  const esPerfumes = value.categoria === PERFUMES_SLUG
+
   return (
     <form
       className="filterbar"
@@ -28,50 +31,58 @@ export default function FilterBar({ categorias, value, onChange }) {
 
       <label className="filterbar__field">
         <span className="filterbar__label">Categoría</span>
-        <select
-          value={value.categoria}
-          onChange={(e) => onChange({ categoria: e.target.value })}
-        >
+        <select value={value.categoria} onChange={(e) => onChange({ categoria: e.target.value })}>
           <option value="">Todas</option>
-          {categorias.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.nombre}
-            </option>
-          ))}
+          {categorias.map((root) =>
+            root.children?.length ? (
+              <optgroup key={root.slug} label={root.nombre}>
+                <option value={root.slug}>Todo {root.nombre}</option>
+                {root.children.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.nombre}
+                  </option>
+                ))}
+              </optgroup>
+            ) : (
+              <option key={root.slug} value={root.slug}>
+                {root.nombre}
+              </option>
+            ),
+          )}
         </select>
       </label>
 
-      <div className="filterbar__field filterbar__price">
-        <span className="filterbar__label">Precio (€)</span>
-        <div className="filterbar__price-inputs">
-          <input
-            type="number"
-            min="0"
-            inputMode="numeric"
-            placeholder="Mín"
-            aria-label="Precio mínimo"
-            value={value.precioMin}
-            onChange={(e) => onChange({ precioMin: e.target.value })}
-          />
-          <span aria-hidden="true">–</span>
-          <input
-            type="number"
-            min="0"
-            inputMode="numeric"
-            placeholder="Máx"
-            aria-label="Precio máximo"
-            value={value.precioMax}
-            onChange={(e) => onChange({ precioMax: e.target.value })}
-          />
-        </div>
-      </div>
+      {esPerfumes && (
+        <>
+          <label className="filterbar__field">
+            <span className="filterbar__label">Género</span>
+            <select value={value.genero} onChange={(e) => onChange({ genero: e.target.value })}>
+              <option value="">Todos</option>
+              {GENERO_OPTIONS.map((g) => (
+                <option key={g.value} value={g.value}>
+                  {g.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="filterbar__field filterbar__check">
+            <span className="filterbar__label">Feromonas</span>
+            <span className="filterbar__check-row">
+              <input
+                type="checkbox"
+                checked={value.feromonas}
+                onChange={(e) => onChange({ feromonas: e.target.checked })}
+              />
+              Solo con feromonas
+            </span>
+          </label>
+        </>
+      )}
 
       <label className="filterbar__field">
         <span className="filterbar__label">Orden</span>
-        <select
-          value={value.orden}
-          onChange={(e) => onChange({ orden: e.target.value })}
-        >
+        <select value={value.orden} onChange={(e) => onChange({ orden: e.target.value })}>
           {ORDEN_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}

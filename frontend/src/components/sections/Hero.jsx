@@ -1,11 +1,12 @@
+import { useWhatsAppUrl } from '../../hooks/useWhatsApp'
 import { CATALOGO_ANCHOR } from '../../lib/constants'
-import { buildWhatsAppUrl } from '../../lib/whatsapp'
 import Button from '../common/Button'
 import Reveal from '../common/Reveal'
 import './Hero.css'
 
 /** Hero: copy a la izquierda, figura del producto (placeholder) a la derecha. */
 export default function Hero() {
+  const whatsappUrl = useWhatsAppUrl()
   return (
     <section className="hero container" id="inicio">
       <div className="hero__grid">
@@ -27,7 +28,7 @@ export default function Hero() {
               Ver la colección
             </Button>
             <Button
-              href={buildWhatsAppUrl()}
+              href={whatsappUrl ?? '#'}
               variant="outline"
               target="_blank"
               rel="noopener noreferrer"

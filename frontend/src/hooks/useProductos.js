@@ -4,9 +4,9 @@ import { getProductos } from '../api/productos'
 import { useDebouncedValue } from './useDebouncedValue'
 
 /**
- * Carga el listado paginado/filtrado según `filters`. Solo la búsqueda `q` se
- * debouncea; el resto aplica al instante. Cada cambio aborta la petición en
- * vuelo para evitar carreras al filtrar rápido.
+ * Carga el listado paginado/filtrado según `filters` (API pública, sin precio).
+ * Solo la búsqueda `q` se debouncea; el resto aplica al instante. Cada cambio
+ * aborta la petición en vuelo para evitar carreras.
  *
  * Devuelve los campos de la página + { loading, error, isEmpty, refetch }.
  */
@@ -17,14 +17,23 @@ export function useProductos(filters) {
   const [error, setError] = useState(null)
   const [reloadKey, setReloadKey] = useState(0)
 
-  const { categoria, precioMin, precioMax, orden, page, size } = filters
+  const { categoria, genero, feromonas, disponibilidad, orden, page, size } = filters
 
   useEffect(() => {
     const controller = new AbortController()
     setLoading(true)
     setError(null)
     getProductos(
-      { categoria, q: debouncedQ, precioMin, precioMax, orden, page, size },
+      {
+        categoria,
+        genero,
+        feromonas: feromonas ? true : undefined, // solo se filtra cuando es true
+        disponibilidad,
+        q: debouncedQ,
+        orden,
+        page,
+        size,
+      },
       controller.signal,
     )
       .then((pageData) => {
@@ -32,12 +41,12 @@ export function useProductos(filters) {
         setLoading(false)
       })
       .catch((err) => {
-        if (err.canceled) return // petición sustituida: no toca estado
+        if (err.canceled) return
         setError(err)
         setLoading(false)
       })
     return () => controller.abort()
-  }, [categoria, debouncedQ, precioMin, precioMax, orden, page, size, reloadKey])
+  }, [categoria, genero, feromonas, disponibilidad, debouncedQ, orden, page, size, reloadKey])
 
   const refetch = useCallback(() => setReloadKey((k) => k + 1), [])
 

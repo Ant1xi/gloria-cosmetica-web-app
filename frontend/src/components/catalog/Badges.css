@@ -1,0 +1,36 @@
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  font-family: var(--cin);
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+/* Liquidación: oro lleno (oferta) */
+.badge--liquidacion {
+  background: linear-gradient(135deg, var(--oro-2), var(--oro));
+  color: var(--negro);
+}
+
+/* Bajo encargo: contorno oro */
+.badge--encargo {
+  border-color: var(--oro);
+  color: var(--oro-claro);
+  background: rgba(200, 151, 63, 0.1);
+}
+
+/* Agotado: apagado */
+.badge--agotado {
+  border-color: var(--crema-tenue);
+  color: var(--crema-tenue);
+  background: rgba(244, 236, 221, 0.05);
+}
