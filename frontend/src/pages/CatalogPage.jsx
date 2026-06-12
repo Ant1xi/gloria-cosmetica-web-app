@@ -6,7 +6,7 @@ import Pagination from '../components/catalog/Pagination'
 import ProductGrid from '../components/catalog/ProductGrid'
 import BenefitsStrip from '../components/sections/BenefitsStrip'
 import CtaBand from '../components/sections/CtaBand'
-import FeaturedCarousel from '../components/sections/FeaturedCarousel'
+import FeaturedCoverflow from '../components/sections/FeaturedCoverflow'
 import GoldDivider from '../components/sections/GoldDivider'
 import Hero from '../components/sections/Hero'
 import SectionHead from '../components/sections/SectionHead'
@@ -85,7 +85,7 @@ export default function CatalogPage() {
           title="Nuestra colección"
           subtitle="Una selección de los productos más deseados del momento."
         />
-        <FeaturedCarousel
+        <FeaturedCoverflow
           products={destacados.products}
           loading={destacados.loading}
           error={destacados.error}
