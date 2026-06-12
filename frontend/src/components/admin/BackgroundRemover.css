@@ -1,0 +1,63 @@
+.bgremover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.bgremover__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cin);
+  font-size: 0.66rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+  background: rgba(200, 151, 63, 0.1);
+  border: 1px solid var(--oro);
+  border-radius: 2px;
+  padding: 10px 16px;
+}
+.bgremover__btn:hover:not(:disabled) {
+  background: rgba(200, 151, 63, 0.18);
+}
+.bgremover__btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.bgremover__toggle {
+  display: inline-flex;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bgremover__toggle button {
+  font-family: var(--cin);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+  background: transparent;
+  border: none;
+  padding: 9px 16px;
+}
+.bgremover__toggle button + button {
+  border-left: 1px solid var(--linea);
+}
+.bgremover__toggle button.is-on {
+  background: linear-gradient(135deg, var(--oro-2), var(--oro));
+  color: var(--negro);
+}
+
+.bgremover__hint {
+  font-size: 0.76rem;
+  color: var(--crema-tenue);
+  text-align: center;
+}
+.bgremover__error {
+  font-size: 0.8rem;
+  color: #e9a08f;
+  text-align: center;
+}
