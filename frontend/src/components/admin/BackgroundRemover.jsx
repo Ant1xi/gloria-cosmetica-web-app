@@ -1,45 +1,65 @@
 import { useState } from 'react'
 import { Sparkles } from 'lucide-react'
 
+import { quitarFondoInteligente } from '../../lib/backgroundRemoval'
 import './BackgroundRemover.css'
 
-// Carga perezosa de la librería de IA: solo se descarga la primera vez que se usa.
-let removeBgFn = null
-let modeloUsadoAlgunaVez = false
+// Recordar entre usos si el modelo de IA ya se descargó (para no repetir el
+// aviso de "primera vez"). No es estado de React: vive mientras viva la página.
+let modeloDescargado = false
 
-async function getRemover() {
-  if (!removeBgFn) {
-    const mod = await import('@imgly/background-removal')
-    removeBgFn = mod.removeBackground
-  }
-  return removeBgFn
+const COPY_FASE = {
+  analizando: 'Analizando imagen…',
+  recortando: 'Quitando fondo…',
+  'procesando-ia': 'Procesando con IA…',
 }
 
 /**
- * Botón "Quitar fondo (IA)" que procesa la imagen EN EL NAVEGADOR (lazy-load).
- * Una vez procesada, muestra el toggle Original / Sin fondo. Si falla o el
- * navegador no soporta, aviso suave y se mantiene la original (nunca bloquea).
+ * Botón "Quitar fondo" que procesa la imagen EN EL NAVEGADOR. Internamente
+ * decide la vía: flood-fill para packshots de fondo blanco (instantáneo) o IA
+ * para fondos reales (lazy-load del modelo). Una vez procesada, muestra el
+ * toggle Original / Sin fondo. Si falla, aviso suave y se mantiene la original.
  */
 export default function BackgroundRemover({ source, noBgUrl, useNoBg, onProcessed, onToggle }) {
-  const [loading, setLoading] = useState(false)
+  const [fase, setFase] = useState(null) // null = inactivo
+  const [progreso, setProgreso] = useState(null) // % de descarga del modelo IA
   const [error, setError] = useState(null)
   const procesado = Boolean(noBgUrl)
+  const cargando = fase !== null
 
   async function quitarFondo() {
     if (!source) return
-    setLoading(true)
+    setFase('analizando')
+    setProgreso(null)
     setError(null)
     try {
-      const remove = await getRemover()
-      // `source` puede ser un Blob/File (subida nueva) o una URL (imagen existente).
-      const blob = await remove(source, { output: { format: 'image/png' } })
-      modeloUsadoAlgunaVez = true
+      const blob = await quitarFondoInteligente(source, {
+        onPhase: (f) => {
+          if (f === 'procesando-ia') modeloDescargado = true
+          setFase(f)
+        },
+        onProgress: setProgreso,
+      })
       onProcessed(URL.createObjectURL(blob))
     } catch {
       setError('No se pudo quitar el fondo. Se mantiene la imagen original.')
     } finally {
-      setLoading(false)
+      setFase(null)
+      setProgreso(null)
     }
+  }
+
+  const esIA = fase === 'cargando-ia' || fase === 'procesando-ia'
+  let etiqueta = 'Quitar fondo'
+  if (fase === 'cargando-ia') {
+    etiqueta =
+      progreso != null
+        ? `Descargando IA… ${progreso}%`
+        : modeloDescargado
+          ? 'Cargando IA…'
+          : 'Preparando IA, solo la primera vez…'
+  } else if (cargando) {
+    etiqueta = COPY_FASE[fase] ?? 'Quitando fondo…'
   }
 
   return (
@@ -64,16 +84,12 @@ export default function BackgroundRemover({ source, noBgUrl, useNoBg, onProcesse
           </button>
         </div>
       ) : (
-        <button type="button" className="bgremover__btn" onClick={quitarFondo} disabled={loading}>
+        <button type="button" className="bgremover__btn" onClick={quitarFondo} disabled={cargando}>
           <Sparkles size={16} aria-hidden="true" />
-          {loading
-            ? modeloUsadoAlgunaVez
-              ? 'Procesando…'
-              : 'Preparando IA, solo la primera vez…'
-            : 'Quitar fondo (IA)'}
+          {etiqueta}
         </button>
       )}
-      {loading && !modeloUsadoAlgunaVez && (
+      {esIA && !modeloDescargado && (
         <p className="bgremover__hint">La primera vez se descarga el modelo; puede tardar un poco.</p>
       )}
       {error && (
