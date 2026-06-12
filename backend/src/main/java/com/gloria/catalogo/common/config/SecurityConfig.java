@@ -1,36 +1,90 @@
 package com.gloria.catalogo.common.config;
 
-/**
- * HUECO DE FASE 2 — Spring Security + JWT (aún NO implementado).
- *
- * <p>Esta clase es un marcador intencional para que añadir seguridad sea
- * <em>aditivo</em>, sin tocar el resto del código. Cuando llegue la fase 2:
- *
- * <ol>
- *   <li>Añadir al {@code pom.xml} el starter de resource server (renombrado en
- *       Spring Boot 4): {@code spring-boot-starter-security-oauth2-resource-server}.</li>
- *   <li>Rellenar las propiedades JWT reservadas en {@code application.yml}
- *       ({@code spring.security.oauth2.resourceserver.jwt.*}).</li>
- *   <li>Convertir esta clase en una {@code @Configuration} con un único
- *       {@code @Bean SecurityFilterChain}, dejando público el catálogo de lectura:</li>
- * </ol>
- *
- * <pre>{@code
- * http.cors(Customizer.withDefaults())               // reutiliza app.cors.allowed-origin
- *     .csrf(csrf -> csrf.disable())                   // API JSON sin estado
- *     .sessionManagement(s -> s.sessionCreationPolicy(STATELESS))
- *     .authorizeHttpRequests(a -> a
- *         .requestMatchers(HttpMethod.GET, "/api/**").permitAll()   // catálogo público
- *         .anyRequest().authenticated())              // futuras escrituras/admin
- *     .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
- * }</pre>
- *
- * <p>El {@code GlobalExceptionHandler} ya devuelve un {@code ApiError} uniforme,
- * así que 401/403 pueden reutilizar ese mismo formato.
- */
-final class SecurityConfig {
+import java.util.List;
 
-    private SecurityConfig() {
-        // Marcador de fase 2; sin beans activos todavía.
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import com.gloria.catalogo.auth.JwtAuthFilter;
+import com.gloria.catalogo.auth.JwtService;
+import com.gloria.catalogo.common.error.RestAccessDeniedHandler;
+import com.gloria.catalogo.common.error.RestAuthEntryPoint;
+
+/**
+ * Seguridad de la API. JWT stateless; catálogo de lectura y /media públicos;
+ * /api/admin/** solo ROLE_ADMIN. El CORS lo posee la cadena de seguridad (corre
+ * antes del dispatcher), por eso vive aquí y no en un WebMvcConfigurer.
+ */
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http, JwtService jwtService,
+                                    RestAuthEntryPoint authEntryPoint,
+                                    RestAccessDeniedHandler accessDeniedHandler) throws Exception {
+        http
+                .csrf(csrf -> csrf.disable())
+                .cors(Customizer.withDefaults())
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        // El orden importa (first-match-wins en SS7):
+                        .requestMatchers("/media/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")   // antes que el GET público
+                        .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
+                        .anyRequest().authenticated())
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(authEntryPoint)
+                        .accessDeniedHandler(accessDeniedHandler))
+                // Filtro JWT instanciado aquí (no @Component) para evitar el doble registro.
+                .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
+        return http.build();
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    AuthenticationManager authenticationManager(UserDetailsService userDetailsService,
+                                                PasswordEncoder passwordEncoder) {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder);
+        return new ProviderManager(provider);
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${app.cors.allowed-origin}") String allowedOrigin) {
+        CorsConfiguration cfg = new CorsConfiguration();
+        cfg.setAllowedOrigins(List.of(allowedOrigin));
+        cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        cfg.setAllowedHeaders(List.of("*"));
+        // Sin cookies/sesión: el token viaja en el header Authorization.
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", cfg);
+        source.registerCorsConfiguration("/media/**", cfg);
+        return source;
     }
 }
