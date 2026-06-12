@@ -17,8 +17,8 @@ public class CategoriaService {
 
     @Transactional(readOnly = true)
     public List<CategoriaDto> listarActivas() {
-        return repository.findByActivoTrueOrderByOrdenAsc().stream()
-                .map(CategoriaMapper::toDto)
+        return repository.findByParentIsNullAndActivoTrueOrderByOrdenAsc().stream()
+                .map(CategoriaMapper::toTree)
                 .toList();
     }
 }
