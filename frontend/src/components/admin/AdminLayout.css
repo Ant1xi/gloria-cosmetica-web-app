@@ -1,0 +1,79 @@
+.admin {
+  min-height: 100vh;
+  background: var(--negro);
+}
+
+.admin__bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  padding-inline: clamp(16px, 4vw, 28px);
+  background: linear-gradient(180deg, var(--espresso), var(--cacao));
+  border-bottom: 1px solid var(--linea);
+}
+
+.admin__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.admin__brand-name {
+  font-family: var(--cin);
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  color: var(--crema);
+}
+.admin__brand-tag {
+  font-family: var(--cin);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.admin__nav {
+  display: flex;
+  gap: 18px;
+  margin-right: auto;
+}
+.admin__navlink {
+  font-family: var(--cin);
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+.admin__navlink--on {
+  color: var(--oro-claro);
+  border-bottom-color: var(--oro);
+}
+
+.admin__logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--cin);
+  font-size: 0.66rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+  background: transparent;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  padding: 9px 14px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.admin__logout:hover {
+  border-color: var(--oro);
+  color: var(--oro-claro);
+}
+
+.admin__main {
+  padding: clamp(24px, 5vw, 48px) 0 80px;
+}
