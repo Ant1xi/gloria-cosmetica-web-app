@@ -1,0 +1,87 @@
+.filterbar {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: clamp(24px, 4vw, 36px);
+  padding: 18px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: linear-gradient(165deg, rgba(52, 36, 22, 0.4), rgba(26, 18, 11, 0.5));
+}
+
+.filterbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.filterbar__label {
+  font-family: var(--cin);
+  font-size: 0.62rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.filterbar input,
+.filterbar select {
+  width: 100%;
+  font-family: var(--c);
+  font-size: 0.9rem;
+  color: var(--crema);
+  background: rgba(15, 10, 6, 0.5);
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  padding: 11px 12px;
+  transition: border-color 0.2s ease;
+}
+
+.filterbar input:focus,
+.filterbar select:focus {
+  outline: none;
+  border-color: var(--oro);
+}
+
+.filterbar option {
+  background: var(--espresso);
+  color: var(--crema);
+}
+
+/* Búsqueda con icono. */
+.filterbar__search {
+  position: relative;
+}
+.filterbar__search-ic {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  color: var(--oro);
+  pointer-events: none;
+}
+.filterbar__search input {
+  padding-left: 38px;
+}
+
+.filterbar__price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--crema-tenue);
+}
+
+@media (max-width: 900px) {
+  .filterbar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filterbar__search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .filterbar {
+    grid-template-columns: 1fr;
+  }
+}

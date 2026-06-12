@@ -1,0 +1,23 @@
+.cta-banda {
+  text-align: center;
+  padding: clamp(48px, 8vw, 90px) 0;
+}
+
+.cta-banda__ar {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.cta-banda__title {
+  font-family: var(--d);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 500;
+  margin: 8px 0 12px;
+  color: var(--crema);
+}
+
+.cta-banda__text {
+  color: var(--crema-suave);
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto 28px;
+}

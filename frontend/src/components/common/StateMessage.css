@@ -1,0 +1,38 @@
+/* Estilo compartido por EmptyState y ErrorState. */
+.state-msg {
+  text-align: center;
+  padding: clamp(40px, 8vw, 80px) 20px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: linear-gradient(165deg, rgba(52, 36, 22, 0.4), rgba(26, 18, 11, 0.5));
+}
+
+.state-msg__title {
+  font-family: var(--d);
+  font-size: 1.5rem;
+  color: var(--crema);
+  margin-bottom: 6px;
+}
+
+.state-msg__hint {
+  font-weight: 300;
+  color: var(--crema-suave);
+}
+
+.state-msg__retry {
+  margin-top: 18px;
+  font-family: var(--cin);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+  background: transparent;
+  border: 1px solid var(--oro);
+  padding: 11px 22px;
+  border-radius: 2px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.state-msg__retry:hover {
+  background: linear-gradient(135deg, var(--oro-2), var(--oro));
+  color: var(--negro);
+}

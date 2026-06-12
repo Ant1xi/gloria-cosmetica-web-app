@@ -1,0 +1,96 @@
+/* Tarjeta de producto y sus partes internas (foto en ProductPhoto.css). */
+.card {
+  position: relative;
+  border-radius: var(--radio);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, rgba(52, 36, 22, 0.6), rgba(26, 18, 11, 0.7));
+  border: 1px solid var(--linea);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 16px 40px -26px rgba(0, 0, 0, 0.9);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--sombra);
+  border-color: var(--oro);
+}
+
+.cb {
+  padding: 14px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cb__nar {
+  font-size: 1rem;
+  text-align: right;
+}
+
+.cb__title {
+  font-family: var(--d);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 6px;
+  color: var(--crema);
+}
+
+.cb__desc {
+  font-size: 0.85rem;
+  color: var(--crema-suave);
+  font-weight: 300;
+  flex: 1;
+}
+
+.props {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 13px 0 15px;
+}
+
+.prop {
+  font-size: 0.64rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: rgba(200, 151, 63, 0.1);
+  border: 1px solid var(--linea);
+  color: var(--oro-claro);
+  padding: 5px 9px;
+  border-radius: 2px;
+}
+
+.cf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--linea);
+  padding-top: 13px;
+  flex-wrap: wrap;
+}
+
+.precio {
+  font-family: var(--d);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--oro-2);
+}
+.precio small {
+  font-size: 0.74rem;
+  color: var(--crema-tenue);
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

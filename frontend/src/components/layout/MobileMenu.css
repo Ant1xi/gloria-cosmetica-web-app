@@ -1,0 +1,22 @@
+.mmenu {
+  display: none;
+  flex-direction: column;
+  background: rgba(20, 14, 9, 0.97);
+  border-top: 1px solid var(--linea);
+}
+
+.mmenu--open {
+  display: flex;
+}
+
+.mmenu__link {
+  padding: 13px clamp(18px, 5vw, 34px);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+  border-bottom: 1px solid rgba(200, 151, 63, 0.1);
+}
+.mmenu__link:hover {
+  color: var(--oro-claro);
+}

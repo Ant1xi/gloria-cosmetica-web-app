@@ -1,0 +1,25 @@
+.emblema {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--oro);
+}
+
+.emblema__crown {
+  width: 30px;
+  height: 18px;
+}
+
+.emblema__nombre {
+  font-family: var(--cin);
+  font-size: 1.5rem;
+  letter-spacing: 5px;
+  color: var(--crema);
+  line-height: 1;
+}
+
+.emblema__sub {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}

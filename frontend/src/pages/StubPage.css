@@ -1,0 +1,40 @@
+.stub {
+  text-align: center;
+  padding: clamp(70px, 14vw, 160px) 0;
+  max-width: 620px;
+}
+
+.stub__ar {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.stub__title {
+  font-family: var(--d);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 500;
+  color: var(--crema);
+  margin: 8px 0 12px;
+}
+
+.stub__msg {
+  color: var(--crema-suave);
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+
+.stub__link {
+  font-family: var(--cin);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+  border: 1px solid var(--oro);
+  padding: 13px 26px;
+  border-radius: 2px;
+  display: inline-block;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.stub__link:hover {
+  background: linear-gradient(135deg, var(--oro-2), var(--oro));
+  color: var(--negro);
+}

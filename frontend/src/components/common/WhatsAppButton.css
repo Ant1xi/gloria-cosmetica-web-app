@@ -1,0 +1,25 @@
+.wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--linea);
+  color: var(--crema);
+  font-family: var(--cin);
+  font-size: 0.64rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 9px 13px;
+  border-radius: 2px;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.wa:hover {
+  background: linear-gradient(135deg, var(--oro-2), var(--oro));
+  color: var(--negro);
+  border-color: transparent;
+}
+
+.wa svg {
+  width: 14px;
+  height: 14px;
+}

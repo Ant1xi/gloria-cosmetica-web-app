@@ -1,0 +1,53 @@
+.skeleton-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 258px), 1fr));
+}
+
+.skeleton-card {
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 24px;
+  background: linear-gradient(165deg, rgba(52, 36, 22, 0.6), rgba(26, 18, 11, 0.7));
+}
+
+.skeleton-foto {
+  aspect-ratio: 3 / 4;
+  width: 78%;
+  margin: 0 auto 18px;
+  border-radius: 40% 40% 6px 6px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+.skeleton-line--lg {
+  height: 18px;
+  width: 70%;
+}
+.skeleton-line--sm {
+  width: 40%;
+}
+
+.skeleton-foto,
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 151, 63, 0.08),
+    rgba(200, 151, 63, 0.18),
+    rgba(200, 151, 63, 0.08)
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

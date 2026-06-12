@@ -1,0 +1,113 @@
+.hero {
+  position: relative;
+  padding: clamp(40px, 7vw, 70px) 0 clamp(60px, 9vw, 110px);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero__ar {
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  margin-bottom: 10px;
+}
+
+.hero__title {
+  font-family: var(--d);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 6.2vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: 0.5px;
+  margin: 6px 0 0;
+}
+
+.hero__gold {
+  display: block;
+  font-style: italic;
+  color: var(--oro-2);
+  background: linear-gradient(180deg, var(--oro-claro), var(--oro));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__desc {
+  max-width: 440px;
+  color: var(--crema-suave);
+  font-weight: 300;
+  font-size: 1.06rem;
+  margin: 22px 0 32px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__fig {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+
+.hero__halo {
+  position: absolute;
+  width: min(420px, 80%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 151, 63, 0.32), transparent 62%);
+}
+
+.hero__ring {
+  position: absolute;
+  width: min(330px, 62%);
+  aspect-ratio: 1;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+}
+.hero__ring::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(200, 151, 63, 0.16);
+  border-radius: 50%;
+}
+
+.hero__prod {
+  position: relative;
+  height: clamp(300px, 42vw, 440px);
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.6));
+}
+
+.hero__prod-svg {
+  height: 100%;
+  stroke: var(--oro);
+}
+.hero__prod-svg text {
+  fill: var(--oro);
+  stroke: none;
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero__desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero__actions {
+    justify-content: center;
+  }
+  .hero__fig {
+    order: -1;
+    min-height: 300px;
+  }
+}

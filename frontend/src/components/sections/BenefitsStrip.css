@@ -1,0 +1,39 @@
+.benef {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  padding: clamp(40px, 6vw, 64px) 0;
+}
+
+.benef__it {
+  text-align: center;
+  padding: 0 14px;
+}
+
+.benef__ic {
+  width: 46px;
+  height: 46px;
+  color: var(--oro);
+  margin: 0 auto 14px;
+}
+
+.benef__title {
+  font-family: var(--d);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--crema);
+  margin-bottom: 6px;
+}
+
+.benef__text {
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--crema-suave);
+}
+
+@media (max-width: 900px) {
+  .benef {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}

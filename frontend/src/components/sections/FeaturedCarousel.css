@@ -1,0 +1,80 @@
+.carru {
+  position: relative;
+}
+
+.track-wrap {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Cada slot ocupa 100/perView% (flex inline); el hueco se hace con padding. */
+.track__slot {
+  padding-inline: 12px;
+  box-sizing: border-box;
+}
+
+.arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--linea);
+  background: rgba(20, 14, 9, 0.8);
+  color: var(--oro-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.arrow:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--oro-2), var(--oro));
+  color: var(--negro);
+  border-color: transparent;
+}
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.arrow--prev {
+  left: -10px;
+}
+.arrow--next {
+  right: -10px;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(200, 151, 63, 0.3);
+  border: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.dot--on {
+  background: var(--oro);
+  width: 22px;
+  border-radius: 99px;
+}
+
+@media (max-width: 520px) {
+  .arrow--prev {
+    left: 0;
+  }
+  .arrow--next {
+    right: 0;
+  }
+}

@@ -1,0 +1,46 @@
+.sec-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto clamp(30px, 5vw, 46px);
+}
+
+.sec-head__ar {
+  font-size: 1.5rem;
+}
+
+.sec-head__title {
+  font-family: var(--d);
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 500;
+  color: var(--crema);
+  margin: 2px 0 6px;
+}
+
+.sec-head__deco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.sec-head__deco span {
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--oro));
+}
+.sec-head__deco-r {
+  background: linear-gradient(90deg, var(--oro), transparent) !important;
+}
+
+.sec-head__deco svg {
+  width: 18px;
+  height: 18px;
+  color: var(--oro);
+}
+
+.sec-head__sub {
+  color: var(--crema-suave);
+  font-weight: 300;
+  margin-top: 10px;
+}
