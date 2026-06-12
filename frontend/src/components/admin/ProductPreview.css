@@ -1,0 +1,48 @@
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.preview__toggle {
+  display: inline-flex;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.preview__toggle button {
+  font-family: var(--cin);
+  font-size: 0.64rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+  background: transparent;
+  border: none;
+  padding: 9px 18px;
+}
+.preview__toggle button + button {
+  border-left: 1px solid var(--linea);
+}
+.preview__toggle button.is-on {
+  background: linear-gradient(135deg, var(--oro-2), var(--oro));
+  color: var(--negro);
+}
+
+.preview__card {
+  width: 100%;
+  max-width: 282px;
+}
+
+/* Aspecto de tarjeta activa del coverflow (estática). */
+.preview-cf {
+  width: 100%;
+}
+.preview-cf__stage {
+  position: relative;
+  height: clamp(330px, 52vw, 440px);
+  perspective: 1700px;
+}
+.preview-cf__card {
+  transform: scale(1.06);
+}
