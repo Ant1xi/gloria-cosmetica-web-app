@@ -11,9 +11,11 @@ import './ProductPhoto.css'
  * respaldo.
  */
 export default function ProductPhoto({ imagenUrl, nombre, icono, categoriaSlug }) {
-  const [failed, setFailed] = useState(false)
+  // Guarda la URL que falló (no un booleano) para que al cambiar de imagen se
+  // reintente sola, sin setState en efecto.
+  const [failedUrl, setFailedUrl] = useState(null)
   const tipo = icono ?? ICON_BY_SLUG[categoriaSlug] ?? 'frasco'
-  const showImg = Boolean(imagenUrl) && !failed
+  const showImg = Boolean(imagenUrl) && failedUrl !== imagenUrl
 
   return (
     <div className="foto-wrap">
@@ -24,7 +26,7 @@ export default function ProductPhoto({ imagenUrl, nombre, icono, categoriaSlug }
               src={imagenUrl}
               alt={nombre}
               loading="lazy"
-              onError={() => setFailed(true)}
+              onError={() => setFailedUrl(imagenUrl)}
             />
           </div>
         ) : (
