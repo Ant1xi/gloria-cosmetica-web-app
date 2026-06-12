@@ -3,14 +3,11 @@ package com.gloria.catalogo.producto;
 import org.springframework.data.domain.Sort;
 
 /**
- * Modos de ordenación admitidos por la API y su traducción a {@link Sort}.
- * El parámetro {@code orden} es la única fuente de la ordenación (no se admite
- * un {@code ?sort=} crudo).
+ * Modos de ordenación del catálogo público y su traducción a {@link Sort}.
+ * El precio es interno, así que no se ordena por él en el público.
  */
 public enum ProductoSort {
 
-    PRECIO_ASC(Sort.by(Sort.Direction.ASC, "precio")),
-    PRECIO_DESC(Sort.by(Sort.Direction.DESC, "precio")),
     MAS_VENDIDOS(Sort.by(Sort.Direction.DESC, "ventas")),
     NOVEDADES(Sort.by(Sort.Direction.DESC, "createdAt"));
 
@@ -25,19 +22,16 @@ public enum ProductoSort {
     }
 
     /**
-     * Traduce el valor recibido en la query. Ausente/vacío -> NOVEDADES (por defecto).
-     *
-     * @throws IllegalArgumentException si el valor no es reconocido (lo traduce a 400).
+     * Traduce el parámetro {@code orden}. Ausente/vacío → NOVEDADES; valor no
+     * reconocido → {@link IllegalArgumentException} (la traduce a 400).
      */
     public static ProductoSort from(String raw) {
         if (raw == null || raw.isBlank()) {
             return NOVEDADES;
         }
         return switch (raw) {
-            case "precio_asc" -> PRECIO_ASC;
-            case "precio_desc" -> PRECIO_DESC;
-            case "mas_vendidos" -> MAS_VENDIDOS;
             case "novedades" -> NOVEDADES;
+            case "mas_vendidos" -> MAS_VENDIDOS;
             default -> throw new IllegalArgumentException("orden inválido: " + raw);
         };
     }

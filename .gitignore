@@ -4,6 +4,12 @@
 !.env.example
 *-local.properties
 *.local
+application-local.yml
+
+# ---- Uploaded media (runtime, never commit) ----
+# Anclado a la raíz para NO tapar el paquete Java .../catalogo/media/
+/media/
+/backend/media/
 
 # ---- Java / Maven (backend) ----
 target/

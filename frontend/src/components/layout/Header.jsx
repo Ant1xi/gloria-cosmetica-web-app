@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
-import { buildWhatsAppUrl } from '../../lib/whatsapp'
+import { useWhatsAppUrl } from '../../hooks/useWhatsApp'
 import CrownEmblem from './CrownEmblem'
 import MobileMenu from './MobileMenu'
 import NavLinks from './NavLinks'
@@ -10,6 +10,7 @@ import './Header.css'
 /** Cabecera fija: enlaces, emblema, CTA de WhatsApp y menú móvil. */
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const whatsappUrl = useWhatsAppUrl()
 
   // Los enlaces del menú lo cierran al pulsarlos (onClose); Escape también.
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function Header() {
         <div className="header__right">
           <a
             className="header__cta"
-            href={buildWhatsAppUrl()}
+            href={whatsappUrl ?? '#'}
             target="_blank"
             rel="noopener noreferrer"
           >

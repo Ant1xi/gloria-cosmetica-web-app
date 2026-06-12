@@ -2,6 +2,18 @@ spring:
   application:
     name: catalogo
 
+  # Config local opcional: si existe backend/application-local.yml (gitignoreado),
+  # Spring lo carga y sus valores sobreescriben a estos. Copia
+  # application-local.example.yml -> application-local.yml y pon tus secretos.
+  config:
+    import: optional:file:./application-local.yml
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 5MB
+
   datasource:
     url: ${DB_URL:jdbc:mariadb://localhost:3306/gloria_catalogo}
     username: ${DB_USER:gloria}
@@ -30,10 +42,22 @@ app:
     # Origen del front (Vite dev). Overridable por entorno en despliegue.
     allowed-origin: ${CORS_ORIGIN:http://localhost:5173}
 
-# ---------------------------------------------------------------------------
-# FASE 2 — Seguridad (JWT). Hueco reservado; intencionadamente vacío ahora.
-# Al añadir Spring Security, estas propiedades activan el resource server:
-#   spring.security.oauth2.resourceserver.jwt.issuer-uri: <url-emisor>
-#   (o app.security.jwt.secret para JWT auto-emitido)
-# Sin propiedades de seguridad no se requiere SecurityFilterChain para arrancar.
-# ---------------------------------------------------------------------------
+  # Seguridad: JWT auto-emitido (HMAC) con jjwt. El secreto NUNCA va en git;
+  # se aporta por backend/application-local.yml o por variable de entorno.
+  security:
+    jwt:
+      secret: ${JWT_SECRET:}                 # REQUERIDO (>=32 caracteres). Vacío -> la app falla con mensaje claro al arrancar.
+      expiration-minutes: ${JWT_EXP_MIN:240}
+
+  # Admin única (Gloria), sembrada en el arranque por AdminSeeder. Solo por ENV/local.
+  admin:
+    email: ${ADMIN_EMAIL:}                   # vacío -> se omite la siembra (log WARN), no crashea.
+    password: ${ADMIN_PASSWORD:}
+
+  # Número de WhatsApp servido por GET /api/config (formato wa.me, sin '+').
+  whatsapp:
+    number: ${WHATSAPP_NUMBER:34619841594}
+
+  # Carpeta de imágenes subidas (FUERA de git). Servida en /media/**.
+  media:
+    path: ${MEDIA_PATH:./media}

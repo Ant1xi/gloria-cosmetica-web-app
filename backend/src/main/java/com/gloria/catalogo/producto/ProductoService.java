@@ -28,9 +28,10 @@ public class ProductoService {
         // combina con AND sobre la spec base "activo()". En Spring Data 4
         // and(null) ya no es nulo-seguro, por eso se filtran antes.
         Specification<Producto> spec = Stream.of(
-                        ProductoSpecifications.categoriaSlug(query.categoria()),
-                        ProductoSpecifications.precioMin(query.precioMin()),
-                        ProductoSpecifications.precioMax(query.precioMax()),
+                        ProductoSpecifications.categoriaSlugSubtree(query.categoria()),
+                        ProductoSpecifications.genero(query.genero()),
+                        ProductoSpecifications.feromonas(query.feromonas()),
+                        ProductoSpecifications.disponibilidad(query.disponibilidad()),
                         ProductoSpecifications.nombreLike(query.q()))
                 .filter(Objects::nonNull)
                 .reduce(ProductoSpecifications.activo(), Specification::and);

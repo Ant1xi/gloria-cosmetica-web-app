@@ -74,16 +74,18 @@
   flex-wrap: wrap;
 }
 
-.precio {
+.cf__left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cf__med {
   font-family: var(--d);
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: var(--oro-2);
-}
-.precio small {
-  font-size: 0.74rem;
-  color: var(--crema-tenue);
-  font-weight: 400;
 }
 
 @media (prefers-reduced-motion: reduce) {

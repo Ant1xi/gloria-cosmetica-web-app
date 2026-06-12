@@ -33,6 +33,12 @@ public class ProductoPropiedad {
         // requerido por JPA
     }
 
+    /** Alta desde el admin. */
+    public ProductoPropiedad(Producto producto, String texto) {
+        this.producto = producto;
+        this.texto = texto;
+    }
+
     public Long getId() {
         return id;
     }

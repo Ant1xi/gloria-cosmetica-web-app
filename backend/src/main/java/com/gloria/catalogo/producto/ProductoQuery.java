@@ -1,14 +1,10 @@
 package com.gloria.catalogo.producto;
 
-import java.math.BigDecimal;
-
-/**
- * Filtros normalizados de búsqueda de productos. La ordenación y la paginación
- * viajan aparte en el {@link org.springframework.data.domain.Pageable}.
- */
+/** Filtros normalizados de búsqueda pública. Orden y paginación van en el Pageable. */
 public record ProductoQuery(
         String categoria,
-        BigDecimal precioMin,
-        BigDecimal precioMax,
+        Genero genero,
+        Boolean feromonas,
+        Disponibilidad disponibilidad,
         String q) {
 }

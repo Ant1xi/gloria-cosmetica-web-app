@@ -1,10 +1,11 @@
-import { buildWhatsAppUrl } from '../../lib/whatsapp'
+import { useWhatsAppUrl } from '../../hooks/useWhatsApp'
 import Button from '../common/Button'
 import Reveal from '../common/Reveal'
 import './CtaBand.css'
 
 /** Banda final de llamada a la acción hacia WhatsApp. */
 export default function CtaBand() {
+  const whatsappUrl = useWhatsAppUrl()
   return (
     <section className="cta-banda container">
       <Reveal as="div" className="cta-banda__ar arabic" lang="ar">
@@ -19,7 +20,7 @@ export default function CtaBand() {
       </Reveal>
       <Reveal>
         <Button
-          href={buildWhatsAppUrl()}
+          href={whatsappUrl ?? '#'}
           variant="gold"
           target="_blank"
           rel="noopener noreferrer"

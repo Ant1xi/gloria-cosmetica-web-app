@@ -1,6 +1,6 @@
 .filterbar {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   align-items: end;
   margin-bottom: clamp(24px, 4vw, 36px);
@@ -15,6 +15,12 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+  flex: 1 1 160px;
+}
+
+.filterbar__search {
+  position: relative;
+  flex: 2 1 240px;
 }
 
 .filterbar__label {
@@ -44,15 +50,12 @@
   border-color: var(--oro);
 }
 
-.filterbar option {
+.filterbar option,
+.filterbar optgroup {
   background: var(--espresso);
   color: var(--crema);
 }
 
-/* Búsqueda con icono. */
-.filterbar__search {
-  position: relative;
-}
 .filterbar__search-ic {
   position: absolute;
   left: 12px;
@@ -64,24 +67,23 @@
   padding-left: 38px;
 }
 
-.filterbar__price-inputs {
+/* Checkbox de feromonas */
+.filterbar__check-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--crema-tenue);
+  font-size: 0.88rem;
+  color: var(--crema-suave);
+  padding: 11px 0;
 }
-
-@media (max-width: 900px) {
-  .filterbar {
-    grid-template-columns: 1fr 1fr;
-  }
-  .filterbar__search {
-    grid-column: 1 / -1;
-  }
+.filterbar__check-row input {
+  width: auto;
+  accent-color: var(--oro);
 }
 
 @media (max-width: 520px) {
-  .filterbar {
-    grid-template-columns: 1fr;
+  .filterbar__field,
+  .filterbar__search {
+    flex-basis: 100%;
   }
 }

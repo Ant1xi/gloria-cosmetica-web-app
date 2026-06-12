@@ -1,21 +1,22 @@
 import WhatsAppButton from '../common/WhatsAppButton'
-import PriceTag from './PriceTag'
+import Badges from './Badges'
 import ProductPhoto from './ProductPhoto'
 import PropChips from './PropChips'
 import './ProductCard.css'
 
-/** Tarjeta de producto: foto con arco, nombre árabe, descripción, chips, precio y CTA. */
+/** Tarjeta de producto: foto con arco, nombre árabe, descripción, chips, badges y CTA. Sin precio. */
 export default function ProductCard({ product }) {
   const {
     nombre,
     nombreArabe,
     descripcion,
-    precio,
     med,
     imagenUrl,
     icono,
     categoriaSlug,
     propiedades,
+    disponibilidad,
+    liquidacion,
   } = product
 
   return (
@@ -36,7 +37,10 @@ export default function ProductCard({ product }) {
         <p className="cb__desc">{descripcion}</p>
         <PropChips props={propiedades} />
         <div className="cf">
-          <PriceTag precio={precio} med={med} />
+          <div className="cf__left">
+            {med && <span className="cf__med">{med}</span>}
+            <Badges disponibilidad={disponibilidad} liquidacion={liquidacion} />
+          </div>
           <WhatsAppButton product={product} />
         </div>
       </div>

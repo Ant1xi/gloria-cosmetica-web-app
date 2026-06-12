@@ -1,16 +1,14 @@
 package com.gloria.catalogo.producto;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** DTO de detalle de producto (GET /api/productos/{id}). */
+/** DTO público de detalle (GET /api/productos/{id}). SIN precio (interno). */
 public record ProductoDetalleDto(
         Long id,
         String nombre,
         String nombreArabe,
         String descripcion,
-        BigDecimal precio,
         String categoriaSlug,
         String categoriaNombre,
         String imagenUrl,
@@ -19,6 +17,10 @@ public record ProductoDetalleDto(
         List<String> propiedades,
         String med,
         String icono,
+        Genero genero,
+        boolean feromonas,
+        Disponibilidad disponibilidad,
+        boolean liquidacion,
         LocalDateTime createdAt,
         LocalDateTime updatedAt) {
 }

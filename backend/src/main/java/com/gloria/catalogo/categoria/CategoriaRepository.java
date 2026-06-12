@@ -2,10 +2,12 @@ package com.gloria.catalogo.categoria;
 
 import java.util.List;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
 
-    /** Categorías activas ordenadas por el campo {@code orden} para el menú y los filtros. */
-    List<Categoria> findByActivoTrueOrderByOrdenAsc();
+    /** Raíces activas (con sus hijos) ordenadas, para el árbol del menú/filtros. */
+    @EntityGraph(attributePaths = "children")
+    List<Categoria> findByParentIsNullAndActivoTrueOrderByOrdenAsc();
 }
