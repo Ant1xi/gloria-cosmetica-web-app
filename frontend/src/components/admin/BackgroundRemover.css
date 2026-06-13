@@ -23,7 +23,10 @@
   background: rgba(200, 151, 63, 0.18);
 }
 .bgremover__btn:disabled {
-  opacity: 0.7;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.bgremover__btn--loading:disabled {
   cursor: progress;
 }
 
@@ -51,11 +54,6 @@
   color: var(--negro);
 }
 
-.bgremover__hint {
-  font-size: 0.76rem;
-  color: var(--crema-tenue);
-  text-align: center;
-}
 .bgremover__error {
   font-size: 0.8rem;
   color: #e9a08f;

@@ -1,65 +1,44 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Sparkles } from 'lucide-react'
 
-import { quitarFondoInteligente } from '../../lib/backgroundRemoval'
+import { detectarFondoBlanco, quitarFondoBlanco } from '../../lib/backgroundRemoval'
 import './BackgroundRemover.css'
 
-// Recordar entre usos si el modelo de IA ya se descargó (para no repetir el
-// aviso de "primera vez"). No es estado de React: vive mientras viva la página.
-let modeloDescargado = false
-
-const COPY_FASE = {
-  analizando: 'Analizando imagen…',
-  recortando: 'Quitando fondo…',
-  'procesando-ia': 'Procesando con IA…',
-}
-
 /**
- * Botón "Quitar fondo" que procesa la imagen EN EL NAVEGADOR. Internamente
- * decide la vía: flood-fill para packshots de fondo blanco (instantáneo) o IA
- * para fondos reales (lazy-load del modelo). Una vez procesada, muestra el
- * toggle Original / Sin fondo. Si falla, aviso suave y se mantiene la original.
+ * Botón "Quitar fondo blanco": recorta el fondo EN EL NAVEGADOR (flood-fill,
+ * sin IA). Solo se activa cuando la imagen original tiene un fondo blanco casi
+ * uniforme; si no, queda deshabilitado con un aviso. Una vez procesada, muestra
+ * el toggle Original / Sin fondo. Si falla, aviso suave y se mantiene la original.
  */
 export default function BackgroundRemover({ source, noBgUrl, useNoBg, onProcessed, onToggle }) {
-  const [fase, setFase] = useState(null) // null = inactivo
-  const [progreso, setProgreso] = useState(null) // % de descarga del modelo IA
+  const [esBlanco, setEsBlanco] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const procesado = Boolean(noBgUrl)
-  const cargando = fase !== null
+
+  // Detecta si la imagen original tiene fondo blanco (habilita el botón).
+  useEffect(() => {
+    let cancelado = false
+    detectarFondoBlanco(source).then((b) => {
+      if (!cancelado) setEsBlanco(b)
+    })
+    return () => {
+      cancelado = true
+    }
+  }, [source])
 
   async function quitarFondo() {
-    if (!source) return
-    setFase('analizando')
-    setProgreso(null)
+    if (!source || !esBlanco) return
+    setLoading(true)
     setError(null)
     try {
-      const blob = await quitarFondoInteligente(source, {
-        onPhase: (f) => {
-          if (f === 'procesando-ia') modeloDescargado = true
-          setFase(f)
-        },
-        onProgress: setProgreso,
-      })
+      const blob = await quitarFondoBlanco(source)
       onProcessed(URL.createObjectURL(blob))
     } catch {
       setError('No se pudo quitar el fondo. Se mantiene la imagen original.')
     } finally {
-      setFase(null)
-      setProgreso(null)
+      setLoading(false)
     }
-  }
-
-  const esIA = fase === 'cargando-ia' || fase === 'procesando-ia'
-  let etiqueta = 'Quitar fondo'
-  if (fase === 'cargando-ia') {
-    etiqueta =
-      progreso != null
-        ? `Descargando IA… ${progreso}%`
-        : modeloDescargado
-          ? 'Cargando IA…'
-          : 'Preparando IA, solo la primera vez…'
-  } else if (cargando) {
-    etiqueta = COPY_FASE[fase] ?? 'Quitando fondo…'
   }
 
   return (
@@ -84,13 +63,16 @@ export default function BackgroundRemover({ source, noBgUrl, useNoBg, onProcesse
           </button>
         </div>
       ) : (
-        <button type="button" className="bgremover__btn" onClick={quitarFondo} disabled={cargando}>
+        <button
+          type="button"
+          className={`bgremover__btn${loading ? ' bgremover__btn--loading' : ''}`}
+          onClick={quitarFondo}
+          disabled={loading || !esBlanco}
+          title={!esBlanco ? 'Disponible para fotos con fondo blanco' : undefined}
+        >
           <Sparkles size={16} aria-hidden="true" />
-          {etiqueta}
+          {loading ? 'Quitando fondo…' : 'Quitar fondo blanco'}
         </button>
-      )}
-      {esIA && !modeloDescargado && (
-        <p className="bgremover__hint">La primera vez se descarga el modelo; puede tardar un poco.</p>
       )}
       {error && (
         <p className="bgremover__error" role="alert">
